@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marek Hill — QB Film Study</title>
+<style>
+  :root{
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  html,body{margin:0;padding:0;background:#05080d;}
+  body{display:flex;justify-content:center;padding:18px 12px 40px;font-family:var(--font-sans);}
+  .page-wrap{width:100%;max-width:560px;}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+<h2 class="sr-only">Marek Hill QB film-study heat chart for Amherst College football. 338 tagged pass attempts across 12 field zones, filterable by field position, receiver, down, distance, blitz, opponent, quarter, personnel, play category, concept, motion, shift, pre-snap movement, score differential, and a play-name search. Five metric views: completion percentage, yards per attempt, success rate, explosive rate, and yards after catch per completion.</h2>
+ 
+ 
+<style>
+.flm{padding:0;margin:0;font-family:var(--font-sans);background:#0a0e14;border-radius:14px;overflow:hidden;color:#fff}
+.flm *{box-sizing:border-box}
+.flm-top{padding:12px 16px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);gap:10px}
+.flm-logo{font-size:11px;font-weight:600;letter-spacing:.14em;color:#cdd6e4;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.flm-logo .am{width:20px;height:20px;border:2px solid #4d8fed;border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#4d8fed}
+.flm-count{font-size:10px;color:#7e8a9e;letter-spacing:.04em;text-align:right}
+.flm-count b{color:#7fb0f5;font-weight:600}
+ 
+.search{padding:10px 14px 6px}
+.search-wrap{position:relative;display:flex;align-items:center}
+.search input{width:100%;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:#11182a;color:#e8edf5;font-size:13px;font-family:var(--font-sans);padding:0 32px 0 32px;outline:none}
+.search input:focus{border-color:#2f6fd0;background:#131c30}
+.search input::placeholder{color:#5e6b7e}
+.search .ic{position:absolute;left:10px;font-size:13px;color:#5e6b7e;pointer-events:none}
+.search .clr{position:absolute;right:8px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.1);border:none;color:#cdd6e4;font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1}
+.search .clr.show{display:flex}
+ 
+.filt{padding:6px 14px 4px;display:flex;flex-direction:column;gap:9px}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg-l{font-size:9.5px;font-weight:600;color:#5e6b7e;letter-spacing:.09em}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 11px;border-radius:15px;border:1px solid rgba(255,255,255,.13);background:transparent;color:#9aa6b8;font-size:11px;cursor:pointer;font-family:var(--font-sans);transition:all .1s;white-space:nowrap}
+.chip:hover{border-color:rgba(255,255,255,.3)}
+.chip.on{background:#1d6ee0;color:#fff;border-color:#1d6ee0;font-weight:500}
+.chip.ynno.on{background:#475569;border-color:#475569}
+ 
+.more-btn{margin:2px 0 0;padding:7px 14px;border-radius:9px;border:1px dashed rgba(255,255,255,.2);background:transparent;color:#9aa6b8;font-size:11px;font-weight:500;cursor:pointer;font-family:var(--font-sans);letter-spacing:.04em;display:flex;align-items:center;justify-content:center;gap:6px}
+.more-btn:hover{border-color:rgba(255,255,255,.4);color:#cdd6e4}
+.more-panel{display:none;flex-direction:column;gap:9px;padding-top:4px;border-top:1px solid rgba(255,255,255,.06);margin-top:2px}
+.more-panel.open{display:flex}
+ 
+.score-box{padding:2px 0}
+.score-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.score-val{font-size:12px;color:#cdd6e4;font-weight:600}
+.score-val span{color:#7fb0f5}
+.score-presets{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.sp{padding:3px 9px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#8995a8;font-size:10px;cursor:pointer;font-family:var(--font-sans)}
+.sp:hover{border-color:rgba(255,255,255,.3)}
+.sp.on{background:#2f6fd0;color:#fff;border-color:#2f6fd0}
+.slider{position:relative;height:30px;margin:0 8px}
+.slider-track{position:absolute;top:13px;left:0;right:0;height:4px;border-radius:2px;background:#28303f}
+.slider-fill{position:absolute;top:13px;height:4px;background:#2f6fd0;border-radius:2px}
+.slider-h{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #2f6fd0;cursor:grab;margin-left:-9px;touch-action:none;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.slider-h:active{cursor:grabbing;transform:scale(1.12)}
+.slider-ticks{position:absolute;top:24px;left:0;right:0;display:flex;justify-content:space-between;font-size:8px;color:#4d5868}
+ 
+.metric-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:11px 14px 5px}
+.mbtn{padding:5px 13px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:transparent;color:#9aa6b8;font-size:11px;cursor:pointer;font-family:var(--font-sans)}
+.mbtn.on{background:#fff;color:#0a0e14;border-color:#fff;font-weight:600}
+ 
+ 
+.ch{display:grid;grid-template-columns:78px repeat(3,minmax(0,1fr));gap:4px;margin-bottom:4px;padding:0 14px}
+.chd{text-align:center;font-size:10px;font-weight:600;color:#5e6b7e;letter-spacing:.08em}
+.fwrap{padding:4px 14px 2px}
+.zr{display:grid;grid-template-columns:78px repeat(3,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.rl{display:flex;align-items:center;justify-content:flex-end;padding-right:8px}
+.rlt{font-size:10px;font-weight:600;color:#5e6b7e;text-align:right;line-height:1.45}
+.zc{border-radius:8px;padding:8px 6px;position:relative;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1px solid rgba(255,255,255,.07);transition:filter .12s}
+.zc:hover{filter:brightness(1.13)}
+.zc.sel{outline:2px solid #fff;outline-offset:1px}
+.zc.empty{background:#141a28!important;cursor:default}
+.zc.empty:hover{filter:none}
+.zbig{font-size:21px;font-weight:700;line-height:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.zsub{font-size:9px;margin-top:3px;opacity:.92;font-weight:600;color:#fff}
+.zn{position:absolute;top:4px;left:6px;font-size:9px;font-weight:700;opacity:.5;color:#fff}
+.zbadge{position:absolute;top:3px;right:4px;font-size:8.5px;font-weight:700;display:flex;gap:2px}
+.zbd{padding:0 3px;border-radius:2px;color:#fff}
+ 
+.losbar{display:grid;grid-template-columns:78px 1fr;gap:4px;align-items:center;margin:3px 0 7px}
+.losbar .lab{font-size:9px;font-weight:700;color:#4d8fed;letter-spacing:.13em;text-align:right;padding-right:8px}
+.losbar .ln{height:0;border-top:2px dashed #2f6fd0;position:relative}
+.losbar .ln:after{content:'LINE OF SCRIMMAGE';position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:#0a0e14;padding:0 8px;font-size:8px;font-weight:700;color:#4d8fed;letter-spacing:.15em}
+.qi{text-align:center;padding:3px 0 2px;font-size:10px;color:#3d4759;letter-spacing:.12em}
+ 
+.legend{display:flex;align-items:center;justify-content:center;gap:13px;padding:7px 0 4px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:5px;font-size:10px;color:#9aa6b8}
+.lgsw{width:10px;height:10px;border-radius:2px}
+.banner{background:#0d1220;padding:9px 18px;text-align:center}
+.banner-t{font-size:16px;font-weight:600;color:#fff}
+ 
+.card{margin:9px 14px 12px;background:#0d1220;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.card-top{display:flex;align-items:center;gap:12px;padding:11px 15px;background:#141a28}
+.hs{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#243047;flex-shrink:0}
+.cn{font-size:15px;font-weight:700;color:#fff;line-height:1.1}
+.cs{font-size:9.5px;color:#7a8699;margin-top:2px;letter-spacing:.03em}
+.cstats{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:rgba(255,255,255,.06)}
+.cst{background:#0d1220;padding:9px 3px;text-align:center}
+.cst.hl{background:#13203a}
+.cst-l{font-size:7px;color:#5e6b7e;letter-spacing:.02em;margin-bottom:3px;text-transform:uppercase}
+.cst-v{font-size:13.5px;font-weight:700;color:#fff;line-height:1}
+.cst.hl .cst-v{color:#7fb0f5}
+ 
+.det{margin:0 14px 12px;background:#0d1220;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:11px 14px;display:none}
+.det-t{font-size:11px;color:#9aa6b8;margin-bottom:9px;font-weight:600}
+.det-g{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.dc{background:#141a28;border-radius:6px;padding:8px 5px;text-align:center}
+.dc-v{font-size:13.5px;font-weight:700;color:#fff}
+.dc-l{font-size:8px;color:#5e6b7e;margin-top:2px}
+.fn{text-align:center;font-size:9px;color:#3d4759;padding:0 14px 13px;line-height:1.6}
+.reset{margin:0 auto 12px;display:block;padding:6px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#8995a8;font-size:10px;cursor:pointer;font-family:var(--font-sans);letter-spacing:.05em}
+.reset:hover{border-color:rgba(255,255,255,.3);color:#cdd6e4}
+</style>
+ 
+<div class="flm">
+  <div class="flm-top">
+    <div class="flm-logo"><span class="am">A</span> FILM STUDY</div>
+    <div class="flm-count" id="count">Showing <b>338</b> of 338 pass attempts</div>
+  </div>
+ 
+  <div class="search">
+    <div class="search-wrap">
+      <span class="ic">⌕</span>
+      <input type="text" id="searchInput" placeholder="Search play name… (e.g. melo, texas, magic)" autocomplete="off" />
+      <button class="clr" id="searchClr">✕</button>
+    </div>
+  </div>
+ 
+  
+<div class="filt" id="coreFilt">
+  <div class="fg">
+    <div class="fg-l">FIELD POSITION</div>
+    <div class="chips"><button class="chip" data-f="fz" data-v="Backed Up">Backed Up</button>
+<button class="chip" data-f="fz" data-v="Coming Out">Coming Out</button>
+<button class="chip" data-f="fz" data-v="Compete">Compete</button>
+<button class="chip" data-f="fz" data-v="High Red Zone">High Red Zone</button>
+<button class="chip" data-f="fz" data-v="Goal Line">Goal Line</button>
+<button class="chip" data-f="fz" data-v="Open">Open Field</button>
+<button class="chip" data-f="fz" data-v="Attack">Attack</button></div>
+  </div>
+  <div class="fg">
+    <div class="fg-l">RECEIVER</div>
+    <div class="chips"><button class="chip" data-f="tgt" data-v="Carter Jung">Carter Jung</button>
+<button class="chip" data-f="tgt" data-v="Christian Moore">Christian Moore</button>
+<button class="chip" data-f="tgt" data-v="Keith Delaney">Keith Delaney</button>
+<button class="chip" data-f="tgt" data-v="Sam Gerber">Sam Gerber</button>
+<button class="chip" data-f="tgt" data-v="Matt Diaz">Matt Diaz</button>
+<button class="chip" data-f="tgt" data-v="Demetrius Smith">Demetrius Smith</button>
+<button class="chip" data-f="tgt" data-v="Cato Legaspi">Cato Legaspi</button>
+<button class="chip" data-f="tgt" data-v="Yash Gupta">Yash Gupta</button>
+<button class="chip" data-f="tgt" data-v="Connor Bunnak">Connor Bunnak</button>
+<button class="chip" data-f="tgt" data-v="Zach Curtin">Zach Curtin</button>
+<button class="chip" data-f="tgt" data-v="Mike Dunmore">Mike Dunmore</button>
+<button class="chip" data-f="tgt" data-v="Alec Treadway">Alec Treadway</button>
+<button class="chip" data-f="tgt" data-v="Tom Nash">Tom Nash</button></div>
+  </div>
+  <div class="fg">
+    <div class="fg-l">DOWN</div>
+    <div class="chips"><button class="chip" data-f="down" data-v="1">1st</button>
+<button class="chip" data-f="down" data-v="2">2nd</button>
+<button class="chip" data-f="down" data-v="3">3rd</button>
+<button class="chip" data-f="down" data-v="4">4th</button></div>
+  </div>
+  <div class="fg">
+    <div class="fg-l">DISTANCE</div>
+    <div class="chips"><button class="chip" data-f="db" data-v="1-3">1-3</button>
+<button class="chip" data-f="db" data-v="4-7">4-7</button>
+<button class="chip" data-f="db" data-v="8-11">8-11</button>
+<button class="chip" data-f="db" data-v="12+">12+</button></div>
+  </div>
+  <div class="fg">
+    <div class="fg-l">BLITZ</div>
+    <div class="chips">
+      <button class="chip ynno" data-f="blitz" data-v="1">Blitz</button>
+      <button class="chip ynno" data-f="blitz" data-v="0">No blitz</button>
+    </div>
+  </div>
+  <div class="fg">
+    <div class="fg-l">OPPONENT</div>
+    <div class="chips"><button class="chip" data-f="opp" data-v="Bates">Bates</button>
+<button class="chip" data-f="opp" data-v="Hamilton">Hamilton</button>
+<button class="chip" data-f="opp" data-v="Tufts">Tufts</button>
+<button class="chip" data-f="opp" data-v="Middlebury">Middlebury</button>
+<button class="chip" data-f="opp" data-v="Bowdoin">Bowdoin</button>
+<button class="chip" data-f="opp" data-v="Colby">Colby</button>
+<button class="chip" data-f="opp" data-v="Wesleyan">Wesleyan</button>
+<button class="chip" data-f="opp" data-v="Trinity">Trinity</button>
+<button class="chip" data-f="opp" data-v="Williams">Williams</button></div>
+  </div>
+</div>
+ 
+  
+<button class="more-btn" id="moreBtn">+ More filters &nbsp;<span id="moreCaret">▾</span></button>
+<div class="more-panel" id="morePanel">
+  <div class="filt" style="padding:6px 0 0">
+    <div class="fg">
+      <div class="fg-l">QUARTER</div>
+      <div class="chips"><button class="chip" data-f="q" data-v="1">1</button>
+<button class="chip" data-f="q" data-v="2">2</button>
+<button class="chip" data-f="q" data-v="3">3</button>
+<button class="chip" data-f="q" data-v="4">4</button>
+<button class="chip" data-f="q" data-v="OT">OT</button></div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">PRE-SNAP MOVEMENT</div>
+      <div class="chips">
+        <button class="chip ynno" data-f="ps" data-v="1">Yes</button>
+        <button class="chip ynno" data-f="ps" data-v="0">No</button>
+      </div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">PERSONNEL</div>
+      <div class="chips"><button class="chip" data-f="pers" data-v="LGHT">LGHT</button>
+<button class="chip" data-f="pers" data-v="RAIN">RAIN</button>
+<button class="chip" data-f="pers" data-v="HURR">HURR</button>
+<button class="chip" data-f="pers" data-v="CYC">CYC</button>
+<button class="chip" data-f="pers" data-v="THDR">THDR</button>
+<button class="chip" data-f="pers" data-v="AIR">AIR</button></div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">PLAY CATEGORY</div>
+      <div class="chips"><button class="chip" data-f="pcat" data-v="QUICK">QUICK</button>
+<button class="chip" data-f="pcat" data-v="DBP">DBP</button>
+<button class="chip" data-f="pcat" data-v="PAP">PAP</button>
+<button class="chip" data-f="pcat" data-v="SCREEN">SCREEN</button>
+<button class="chip" data-f="pcat" data-v="MVMT">MVMT</button>
+<button class="chip" data-f="pcat" data-v="TZ">TZ</button>
+<button class="chip" data-f="pcat" data-v="CTR">CTR</button>
+<button class="chip" data-f="pcat" data-v="RZ">RZ</button>
+<button class="chip" data-f="pcat" data-v="PITA">PITA</button>
+<button class="chip" data-f="pcat" data-v="TULANE">TULANE</button>
+<button class="chip" data-f="pcat" data-v="EMU">EMU</button>
+<button class="chip" data-f="pcat" data-v="SWEEP">SWEEP</button>
+<button class="chip" data-f="pcat" data-v="PWR">PWR</button>
+<button class="chip" data-f="pcat" data-v="SEAHAWKS">SEAHAWKS</button>
+<button class="chip" data-f="pcat" data-v="DUKE">DUKE</button>
+<button class="chip" data-f="pcat" data-v="SY">SY</button>
+<button class="chip" data-f="pcat" data-v="TEMPO">TEMPO</button>
+<button class="chip" data-f="pcat" data-v="TITANS">TITANS</button>
+<button class="chip" data-f="pcat" data-v="SPARROW">SPARROW</button></div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">CONCEPT</div>
+      <div class="chips"><button class="chip" data-f="con" data-v="STICK">STICK</button>
+<button class="chip" data-f="con" data-v="VERTS">VERTS</button>
+<button class="chip" data-f="con" data-v="SCREEN">SCREEN</button>
+<button class="chip" data-f="con" data-v="FLOOD">FLOOD</button>
+<button class="chip" data-f="con" data-v="SPACING">SPACING</button>
+<button class="chip" data-f="con" data-v="BUBBLE">BUBBLE</button>
+<button class="chip" data-f="con" data-v="DIVIDE">DIVIDE</button>
+<button class="chip" data-f="con" data-v="SMASH">SMASH</button>
+<button class="chip" data-f="con" data-v="LEAK">LEAK</button>
+<button class="chip" data-f="con" data-v="MESH">MESH</button>
+<button class="chip" data-f="con" data-v="TUNNEL">TUNNEL</button>
+<button class="chip" data-f="con" data-v="SNATCH">SNATCH</button>
+<button class="chip" data-f="con" data-v="RUB">RUB</button>
+<button class="chip" data-f="con" data-v="1V1">1V1</button>
+<button class="chip" data-f="con" data-v="SHAKE">SHAKE</button>
+<button class="chip" data-f="con" data-v="CURL FLAT">CURL FLAT</button>
+<button class="chip" data-f="con" data-v="POST WHEEL">POST WHEEL</button>
+<button class="chip" data-f="con" data-v="DEEP CROSS">DEEP CROSS</button>
+<button class="chip" data-f="con" data-v="SAIL">SAIL</button>
+<button class="chip" data-f="con" data-v="DRIVE">DRIVE</button>
+<button class="chip" data-f="con" data-v="DAGGER">DAGGER</button>
+<button class="chip" data-f="con" data-v="BUNCH">BUNCH</button>
+<button class="chip" data-f="con" data-v="SLANTS">SLANTS</button>
+<button class="chip" data-f="con" data-v="WR">WR</button>
+<button class="chip" data-f="con" data-v="PITA">PITA</button>
+<button class="chip" data-f="con" data-v="RB">RB</button>
+<button class="chip" data-f="con" data-v="RB TOSS">RB TOSS</button>
+<button class="chip" data-f="con" data-v="RB SCREEN">RB SCREEN</button>
+<button class="chip" data-f="con" data-v="CHINA">CHINA</button>
+<button class="chip" data-f="con" data-v="FIGHT SONG">FIGHT SONG</button></div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">MOTION</div>
+      <div class="chips"><button class="chip" data-f="mot" data-v="X-ACROSS">X-ACROSS</button>
+<button class="chip" data-f="mot" data-v="H-FAST">H-FAST</button>
+<button class="chip" data-f="mot" data-v="X-FAST">X-FAST</button>
+<button class="chip" data-f="mot" data-v="Y-FAST">Y-FAST</button>
+<button class="chip" data-f="mot" data-v="A-EXIT">A-EXIT</button>
+<button class="chip" data-f="mot" data-v="H-EXIT">H-EXIT</button>
+<button class="chip" data-f="mot" data-v="H-ACROSS">H-ACROSS</button>
+<button class="chip" data-f="mot" data-v="Z-SHORT">Z-SHORT</button>
+<button class="chip" data-f="mot" data-v="H-FLASH">H-FLASH</button>
+<button class="chip" data-f="mot" data-v="A-HUB">A-HUB</button>
+<button class="chip" data-f="mot" data-v="X-HUB">X-HUB</button>
+<button class="chip" data-f="mot" data-v="X-FLASH">X-FLASH</button>
+<button class="chip" data-f="mot" data-v="H-FLY">H-FLY</button>
+<button class="chip" data-f="mot" data-v="X-SHORT">X-SHORT</button>
+<button class="chip" data-f="mot" data-v="A-FAST">A-FAST</button>
+<button class="chip" data-f="mot" data-v="H-RETURN">H-RETURN</button>
+<button class="chip" data-f="mot" data-v="Z-FAST">Z-FAST</button>
+<button class="chip" data-f="mot" data-v="A-BACK">A-BACK</button>
+<button class="chip" data-f="mot" data-v="Y-ACROSS">Y-ACROSS</button>
+<button class="chip" data-f="mot" data-v="H-OVER">H-OVER</button>
+<button class="chip" data-f="mot" data-v="Z-TITE">Z-TITE</button>
+<button class="chip" data-f="mot" data-v="Z-MID">Z-MID</button>
+<button class="chip" data-f="mot" data-v="Y-IN">Y-IN</button>
+<button class="chip" data-f="mot" data-v="H-MID">H-MID</button>
+<button class="chip" data-f="mot" data-v="X-RETURN">X-RETURN</button>
+<button class="chip" data-f="mot" data-v="X-TITE">X-TITE</button>
+<button class="chip" data-f="mot" data-v="H-OUT">H-OUT</button>
+<button class="chip" data-f="mot" data-v="Y-FIZZY">Y-FIZZY</button>
+<button class="chip" data-f="mot" data-v="WR">WR</button>
+<button class="chip" data-f="mot" data-v="A-BURST">A-BURST</button>
+<button class="chip" data-f="mot" data-v="Y-TITE">Y-TITE</button>
+<button class="chip" data-f="mot" data-v="Z TITE">Z TITE</button>
+<button class="chip" data-f="mot" data-v="H-FIZZY">H-FIZZY</button>
+<button class="chip" data-f="mot" data-v="H-HUB">H-HUB</button>
+<button class="chip" data-f="mot" data-v="A-HOP">A-HOP</button>
+<button class="chip" data-f="mot" data-v="H-HOP">H-HOP</button>
+<button class="chip" data-f="mot" data-v="A-FLASH">A-FLASH</button>
+<button class="chip" data-f="mot" data-v="X-FAST EGG WHITE">X-FAST EGG WHITE</button>
+<button class="chip" data-f="mot" data-v="H-ORBIT">H-ORBIT</button>
+<button class="chip" data-f="mot" data-v="Z-OVER">Z-OVER</button>
+<button class="chip" data-f="mot" data-v="Z-ACROSS">Z-ACROSS</button>
+<button class="chip" data-f="mot" data-v="X RETURN">X RETURN</button>
+<button class="chip" data-f="mot" data-v="X-IN">X-IN</button>
+<button class="chip" data-f="mot" data-v="Y-RETURN">Y-RETURN</button>
+<button class="chip" data-f="mot" data-v="Z-HOP">Z-HOP</button>
+<button class="chip" data-f="mot" data-v="X FAST">X FAST</button>
+<button class="chip" data-f="mot" data-v="A-RIGHT">A-RIGHT</button>
+<button class="chip" data-f="mot" data-v="A-ACROSS">A-ACROSS</button></div>
+    </div>
+    <div class="fg">
+      <div class="fg-l">SHIFT</div>
+      <div class="chips"><button class="chip" data-f="shf" data-v="AX">AX</button>
+<button class="chip" data-f="shf" data-v="Y-ACROSS">Y-ACROSS</button>
+<button class="chip" data-f="shf" data-v="A-LT">A-LT</button>
+<button class="chip" data-f="shf" data-v="SQUEEZE">SQUEEZE</button>
+<button class="chip" data-f="shf" data-v="A-RT">A-RT</button>
+<button class="chip" data-f="shf" data-v="STRETCH">STRETCH</button>
+<button class="chip" data-f="shf" data-v="LT">LT</button>
+<button class="chip" data-f="shf" data-v="H-OUT">H-OUT</button>
+<button class="chip" data-f="shf" data-v="X-ACROSS">X-ACROSS</button>
+<button class="chip" data-f="shf" data-v="BUNCH">BUNCH</button>
+<button class="chip" data-f="shf" data-v="WIDE">WIDE</button>
+<button class="chip" data-f="shf" data-v="A-BACK">A-BACK</button>
+<button class="chip" data-f="shf" data-v="A-RIGHT">A-RIGHT</button>
+<button class="chip" data-f="shf" data-v="ANT">ANT</button></div>
+    </div>
+    <div class="fg score-box">
+      <div class="fg-l">SCORE DIFFERENTIAL</div>
+      <div class="score-head" style="margin-top:6px">
+        <div class="score-val" id="scoreVal">Any score</div>
+      </div>
+      <div class="score-presets" id="scorePresets">
+        <button class="sp on" data-lo="-99" data-hi="99">Any</button>
+        <button class="sp" data-lo="-8" data-hi="8">One score</button>
+        <button class="sp" data-lo="1" data-hi="99">Leading</button>
+        <button class="sp" data-lo="-99" data-hi="-1">Trailing</button>
+      </div>
+      <div class="slider" id="slider">
+        <div class="slider-track"></div>
+        <div class="slider-fill" id="sFill"></div>
+        <div class="slider-h" id="sLo"></div>
+        <div class="slider-h" id="sHi"></div>
+        <div class="slider-ticks"><span>-10</span><span>0</span><span>+10</span><span>+20</span><span>+30</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+ 
+  <div class="metric-row" id="metricRow">
+    <button class="mbtn on" data-m="comp">Comp %</button>
+    <button class="mbtn" data-m="ypa">Yds/att</button>
+    <button class="mbtn" data-m="succ">Success %</button>
+    <button class="mbtn" data-m="exp">Explosive %</button>
+    <button class="mbtn" data-m="yac">YAC</button>
+  </div>
+ 
+  <div class="ch"><div></div><div class="chd">LEFT</div><div class="chd">MIDDLE</div><div class="chd">RIGHT</div></div>
+  <div class="fwrap"><div id="fg"></div></div>
+  <div class="qi">▲&nbsp; QB &nbsp;▲</div>
+ 
+  <div class="legend" id="legend"></div>
+  <div class="banner"><div class="banner-t" id="bannerT">Comp % by field zone</div></div>
+ 
+  <div class="card">
+    <div class="card-top">
+      <img class="hs" id="hs" alt="Marek Hill" />
+      <div>
+        <div class="cn">MAREK HILL <span style="color:#7a8699;font-weight:400;font-size:11px">/ QB</span></div>
+        <div class="cs" id="cs">Amherst College · 2025 season</div>
+      </div>
+    </div>
+    <div class="cstats" id="cstats"></div>
+  </div>
+ 
+  <div class="det" id="det"></div>
+  <button class="reset" id="resetBtn">Reset all filters</button>
+  <div class="fn" id="fn"></div>
+</div>
+ 
+<script>
+const PLAYS = [{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Bates","q":"1","sd":0,"pcat":"DBP","con":"BUNCH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"DAYTON COLD DURANT","exp":0,"succ":0,"fz":"Backed Up","tgt":"Christian Moore"},{"z":1,"comp":1,"y":6,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"2","db":"1-3","opp":"Bates","q":"1","sd":0,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":2,"comp":1,"y":1,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"1","sd":0,"pcat":"SWEEP","con":"WR","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SAILOR HOT","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":4,"comp":1,"y":5,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MELO COLD BOSTON","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":5,"comp":1,"y":2,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Bates","q":"1","sd":0,"pcat":"DBP","con":"MESH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MEMPHIS COLD","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":9,"comp":1,"y":10,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Bates","q":"2","sd":0,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"VEGAS","exp":0,"succ":1,"fz":"Backed Up","tgt":"Carter Jung"},{"z":4,"comp":1,"y":3,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Bates","q":"2","sd":0,"pcat":"QUICK","con":"SPACING","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SUNS COLD ORLEANS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Christian Moore"},{"z":5,"comp":1,"y":3,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Bates","q":"2","sd":0,"pcat":"QUICK","con":"BUNCH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"JAYHAWK HOT MAGIC","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Bates","q":"2","sd":0,"pcat":"CTR","con":"BUBBLE","mot":"X-HUB","shf":"","ps":1,"pers":"LGHT","pname":"IBIS COLD","exp":0,"succ":0,"fz":"Backed Up","tgt":"Christian Moore"},{"z":3,"comp":1,"y":3,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Bates","q":"2","sd":0,"pcat":"SCREEN","con":"TUNNEL","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CROW HOT","exp":0,"succ":0,"fz":"Backed Up","tgt":"Sam Gerber"},{"z":4,"comp":1,"y":26,"yac":21.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bates","q":"3","sd":-7,"pcat":"DBP","con":"SMASH","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SABRES COLD SPARTAN","exp":1,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":6,"comp":1,"y":11,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Bates","q":"3","sd":-7,"pcat":"TZ","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":12,"comp":1,"y":32,"yac":0.0,"td":1,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"3","sd":-1,"pcat":"PAP","con":"VERTS","mot":"X-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"BELLAGIO HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"3","sd":-1,"pcat":"PAP","con":"DEEP CROSS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"HENNY DELAY COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Sam Gerber"},{"z":3,"comp":1,"y":10,"yac":14.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"3","sd":-1,"pcat":"SCREEN","con":"BUBBLE","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"ROBIN HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Mike Dunmore"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Bates","q":"3","sd":2,"pcat":"TZ","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC HOT","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":6,"comp":1,"y":6,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"3","sd":2,"pcat":"DBP","con":"SMASH","mot":"X-RETURN","shf":"","ps":1,"pers":"LGHT","pname":"SABRES HOT SPARTAN","exp":0,"succ":1,"fz":"Open","tgt":"Yash Gupta"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"3","sd":2,"pcat":"DBP","con":"SMASH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SABRES HOT FRESNO","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Matt Diaz"},{"z":4,"comp":1,"y":18,"yac":11.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"3","sd":2,"pcat":"TZ","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC COLD","exp":1,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":12,"comp":1,"y":33,"yac":3.0,"td":1,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"3","sd":16,"pcat":"PAP","con":"VERTS","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"JACKPOT LEAD HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Bates","q":"4","sd":10,"pcat":"MVMT","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SUPERIOR COLD","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":0,"down":"3","db":"12+","opp":"Bates","q":"4","sd":10,"pcat":"DBP","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BRON","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":5,"comp":1,"y":10,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"4","sd":7,"pcat":"DBP","con":"SMASH","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SABRES HOT SPARTAN","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bates","q":"4","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MELO COLD BOSTON","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":6,"comp":1,"y":2,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"4","sd":0,"pcat":"PAP","con":"DRIVE","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"DIEGO LEAD HOT","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Bates","q":"OT","sd":0,"pcat":"DBP","con":"STICK","mot":"","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"BRON COLD MELO","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Bates","q":"OT","sd":0,"pcat":"QUICK","con":"SPACING","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"GUMBO HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bates","q":"OT","sd":0,"pcat":"DBP","con":"DRIVE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SALEM HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":2,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Bates","q":"OT","sd":0,"pcat":"DBP","con":"VERTS","mot":"","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"VEGAS COLD X-UNDER","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Alec Treadway"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"4","db":"12+","opp":"Bates","q":"OT","sd":-3,"pcat":"DBP","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BRON","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC HOT SPURS","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":4,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Hamilton","q":"1","sd":7,"pcat":"QUICK","con":"SMASH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SWORD LOCK","exp":0,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":3,"comp":1,"y":-3,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"1","sd":7,"pcat":"CTR","con":"BUBBLE","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"IBIS HOT","exp":0,"succ":0,"fz":"Open","tgt":"Demetrius Smith"},{"z":4,"comp":1,"y":8,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Hamilton","q":"1","sd":7,"pcat":"DBP","con":"MESH","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"MEMPHIS COLD","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":4,"comp":1,"y":5,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Hamilton","q":"1","sd":7,"pcat":"QUICK","con":"BUNCH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BLUEJAY COLD SPURS","exp":0,"succ":1,"fz":"Coming Out","tgt":"Sam Gerber"},{"z":2,"comp":1,"y":-1,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"SCREEN","con":"TUNNEL","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"FALCON HOT","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":9,"comp":1,"y":15,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"MVMT","con":"FLOOD","mot":"X-TITE","shf":"","ps":1,"pers":"LGHT","pname":"HURON HOT","exp":0,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":3,"comp":1,"y":10,"yac":11.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"SCREEN","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":6,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"QUICK","con":"STICK","mot":"H-OUT","shf":"","ps":1,"pers":"LGHT","pname":"MAGIC HOT SPURS","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Sam Gerber"},{"z":8,"comp":1,"y":14,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Hamilton","q":"2","sd":7,"pcat":"TZ","con":"SPACING","mot":"Y-FIZZY","shf":"H-OUT","ps":1,"pers":"LGHT","pname":"FRISCO COLD","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":10,"pcat":"DBP","con":"SHAKE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SHAKE SPURS COLD MAGIC","exp":0,"succ":0,"fz":"Open","tgt":"Demetrius Smith"},{"z":3,"comp":1,"y":8,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":10,"pcat":"PAP","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CHAMPAGNE HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Cato Legaspi"},{"z":4,"comp":1,"y":10,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Hamilton","q":"2","sd":10,"pcat":"QUICK","con":"STICK","mot":"H-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"SPURS COLD MAGIC","exp":0,"succ":1,"fz":"Attack","tgt":"Sam Gerber"},{"z":8,"comp":1,"y":20,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"2","sd":10,"pcat":"DBP","con":"PITA","mot":"","shf":"","ps":0,"pers":"THDR","pname":"PIPE COLD SANTA FE","exp":1,"succ":1,"fz":"High Red Zone","tgt":"Sam Gerber"},{"z":6,"comp":1,"y":1,"yac":0.0,"td":1,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Hamilton","q":"2","sd":16,"pcat":"SY","con":"1V1","mot":"","shf":"","ps":0,"pers":"THDR","pname":"BURGER HOT","exp":0,"succ":1,"fz":"Goal Line","tgt":"Carter Jung"},{"z":6,"comp":1,"y":7,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Hamilton","q":"3","sd":16,"pcat":"QUICK","con":"STICK","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"MELO COLD SPURS","exp":0,"succ":1,"fz":"Coming Out","tgt":"Christian Moore"},{"z":11,"comp":1,"y":27,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Hamilton","q":"3","sd":16,"pcat":"DBP","con":"DIVIDE","mot":"WR","shf":"","ps":1,"pers":"LGHT","pname":"BREWERS COLD SPURS","exp":1,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Hamilton","q":"3","sd":16,"pcat":"PAP","con":"CURL FLAT","mot":"H-FLY","shf":"","ps":1,"pers":"LGHT","pname":"CORONA","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":1,"comp":1,"y":7,"yac":9.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Hamilton","q":"3","sd":16,"pcat":"CTR","con":"BUBBLE","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"IBIS COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Demetrius Smith"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Hamilton","q":"3","sd":16,"pcat":"QUICK","con":"SMASH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BLADE COLD SWORD","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":4,"comp":1,"y":16,"yac":9.0,"td":0,"i":0,"blitz":1,"down":"4","db":"1-3","opp":"Hamilton","q":"3","sd":16,"pcat":"DBP","con":"MESH","mot":"A-BURST","shf":"","ps":1,"pers":"LGHT","pname":"MEMPHIS COLD","exp":1,"succ":1,"fz":"Attack","tgt":"Demetrius Smith"},{"z":3,"comp":1,"y":3,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"1","db":"12+","opp":"Hamilton","q":"3","sd":16,"pcat":"SCREEN","con":"TUNNEL","mot":"H-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"CROW HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":11,"comp":1,"y":26,"yac":0.0,"td":1,"i":0,"blitz":1,"down":"2","db":"12+","opp":"Hamilton","q":"3","sd":23,"pcat":"PAP","con":"DEEP CROSS","mot":"","shf":"","ps":0,"pers":"THDR","pname":"HENNY COLD","exp":1,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":3,"comp":1,"y":19,"yac":22.0,"td":0,"i":0,"blitz":0,"down":"1","db":"12+","opp":"Hamilton","q":"3","sd":23,"pcat":"SCREEN","con":"SCREEN","mot":"H-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"RAVEN HOT","exp":1,"succ":1,"fz":"Open","tgt":"Cato Legaspi"},{"z":4,"comp":1,"y":2,"yac":-1.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Hamilton","q":"3","sd":23,"pcat":"TITANS","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC LOCK","exp":0,"succ":0,"fz":"Attack","tgt":"Sam Gerber"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Hamilton","q":"3","sd":23,"pcat":"DBP","con":"DAGGER","mot":"H-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"DENVER HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":5,"comp":1,"y":13,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Hamilton","q":"3","sd":23,"pcat":"PAP","con":"SNATCH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SANTA FE DELAY HOT","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":1,"y":10,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Hamilton","q":"4","sd":23,"pcat":"MVMT","con":"FLOOD","mot":"Z-TITE","shf":"","ps":1,"pers":"LGHT","pname":"SUPERIOR HOT","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Hamilton","q":"4","sd":23,"pcat":"DBP","con":"STICK","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SUNS HOT LONDON","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Hamilton","q":"4","sd":23,"pcat":"DBP","con":"VERTS","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":5,"comp":1,"y":6,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Hamilton","q":"4","sd":16,"pcat":"QUICK","con":"SNATCH","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"SANTE FE COLD BOSTON","exp":0,"succ":1,"fz":"Open","tgt":"Yash Gupta"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Hamilton","q":"4","sd":16,"pcat":"QUICK","con":"BUNCH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"JAYHAWK HOT SPURS","exp":0,"succ":0,"fz":"Open","tgt":"Yash Gupta"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"12+","opp":"Tufts","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"RAIDER HOT MAGIC","exp":0,"succ":0,"fz":"Coming Out","tgt":"Yash Gupta"},{"z":9,"comp":1,"y":18,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Tufts","q":"1","sd":0,"pcat":"DBP","con":"FLOOD","mot":"Y-TITE","shf":"","ps":1,"pers":"LGHT","pname":"ONTARIO COLD","exp":1,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":9,"comp":1,"y":13,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Tufts","q":"1","sd":0,"pcat":"PAP","con":"POST WHEEL","mot":"Y-FAST","shf":"","ps":1,"pers":"HURR","pname":"WHISKEY LEAD HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Tufts","q":"1","sd":7,"pcat":"MVMT","con":"FLOOD","mot":"Z TITE","shf":"","ps":1,"pers":"LGHT","pname":"HURON HOT","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Tufts","q":"1","sd":7,"pcat":"DBP","con":"DRIVE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SALEM COLD","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Tufts","q":"1","sd":7,"pcat":"PAP","con":"DEEP CROSS","mot":"H-FLY","shf":"","ps":1,"pers":"CYC","pname":"HENNY HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":7,"comp":1,"y":27,"yac":14.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Tufts","q":"1","sd":7,"pcat":"DBP","con":"VERTS","mot":"X-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS COLD X-UNDER","exp":1,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":1,"comp":1,"y":5,"yac":6.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Tufts","q":"1","sd":7,"pcat":"SEAHAWKS","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":2,"comp":1,"y":6,"yac":7.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Tufts","q":"1","sd":7,"pcat":"SCREEN","con":"TUNNEL","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"ORIOLES HOT","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"4-7","opp":"Tufts","q":"1","sd":7,"pcat":"DBP","con":"MESH","mot":"Z-MID","shf":"","ps":1,"pers":"LGHT","pname":"MEMPHIS TURN COLD","exp":0,"succ":0,"fz":"Compete","tgt":"Matt Diaz"},{"z":6,"comp":1,"y":7,"yac":5.0,"td":1,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Tufts","q":"1","sd":14,"pcat":"TZ","con":"LEAK","mot":"","shf":"","ps":0,"pers":"HURR","pname":"BURN HOT","exp":0,"succ":1,"fz":"Compete","tgt":"Cato Legaspi"},{"z":1,"comp":1,"y":-1,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Tufts","q":"2","sd":14,"pcat":"SCREEN","con":"BUBBLE","mot":"H-FIZZY","shf":"","ps":1,"pers":"CYC","pname":"ROBIN COLD","exp":0,"succ":0,"fz":"Open","tgt":"Demetrius Smith"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Tufts","q":"2","sd":16,"pcat":"QUICK","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"LOBOS COLD BUCKS","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":11,"comp":1,"y":68,"yac":38.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Tufts","q":"2","sd":16,"pcat":"PAP","con":"DEEP CROSS","mot":"H-FLY","shf":"","ps":1,"pers":"CYC","pname":"HENNY COLD","exp":1,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":3,"comp":1,"y":12,"yac":13.0,"td":1,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Tufts","q":"2","sd":23,"pcat":"DBP","con":"MESH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MEMPHIS HOT","exp":0,"succ":1,"fz":"Compete","tgt":"Cato Legaspi"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Tufts","q":"2","sd":23,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Tufts","q":"2","sd":23,"pcat":"QUICK","con":"DIVIDE","mot":"Z-MID","shf":"","ps":1,"pers":"LGHT","pname":"BREWERS COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Yash Gupta"},{"z":4,"comp":1,"y":4,"yac":4.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Tufts","q":"2","sd":23,"pcat":"CTR","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":6,"comp":1,"y":6,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Tufts","q":"2","sd":23,"pcat":"DUKE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":6,"comp":1,"y":13,"yac":9.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Tufts","q":"2","sd":23,"pcat":"QUICK","con":"SMASH","mot":"X-SHORT","shf":"AX","ps":1,"pers":"LGHT","pname":"SABRES HOT SHARKS","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Tufts","q":"2","sd":23,"pcat":"PAP","con":"FLOOD","mot":"H-RETURN","shf":"","ps":1,"pers":"CYC","pname":"CHAMPAGNE HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":4,"comp":1,"y":8,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Tufts","q":"2","sd":23,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SUNS HOT BULLS","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Tufts","q":"2","sd":23,"pcat":"RZ","con":"SMASH","mot":"Z-TITE","shf":"","ps":1,"pers":"LGHT","pname":"PESO COLD","exp":0,"succ":0,"fz":"Compete","tgt":"Cato Legaspi"},{"z":4,"comp":1,"y":8,"yac":0.0,"td":1,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Tufts","q":"2","sd":30,"pcat":"RZ","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BUCKEYE COLD","exp":0,"succ":1,"fz":"Compete","tgt":"Carter Jung"},{"z":1,"comp":1,"y":2,"yac":3.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Tufts","q":"3","sd":24,"pcat":"SCREEN","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":0,"down":"3","db":"4-7","opp":"Tufts","q":"3","sd":24,"pcat":"DBP","con":"VERTS","mot":"X-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS COLD X-UNDER","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":6,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Tufts","q":"4","sd":16,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"12+","opp":"Tufts","q":"4","sd":16,"pcat":"PAP","con":"CURL FLAT","mot":"H-HUB","shf":"","ps":1,"pers":"HURR","pname":"CORONA","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":1,"comp":1,"y":2,"yac":5.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Tufts","q":"4","sd":16,"pcat":"TZ","con":"LEAK","mot":"","shf":"","ps":0,"pers":"HURR","pname":"BURN COLD","exp":0,"succ":0,"fz":"Coming Out","tgt":"Cato Legaspi"},{"z":4,"comp":1,"y":8,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"Z-FAST","shf":"","ps":1,"pers":"LGHT","pname":"MAGIC LOCK","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":1,"comp":1,"y":5,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"1","sd":7,"pcat":"EMU","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":6,"comp":1,"y":11,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Middlebury","q":"1","sd":7,"pcat":"DBP","con":"VERTS","mot":"A-HOP","shf":"","ps":1,"pers":"LGHT","pname":"CASINO Y-UNDER","exp":0,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":1,"comp":1,"y":-2,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"1","sd":7,"pcat":"CTR","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"IBIS COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":8,"comp":1,"y":14,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Middlebury","q":"1","sd":7,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"STEPH HOT BOSTON","exp":0,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":1,"comp":1,"y":6,"yac":8.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Middlebury","q":"1","sd":7,"pcat":"TZ","con":"LEAK","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"BURN COLD","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Keith Delaney"},{"z":1,"comp":1,"y":5,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"3","db":"1-3","opp":"Middlebury","q":"1","sd":7,"pcat":"SEAHAWKS","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"Compete","tgt":"Christian Moore"},{"z":1,"comp":1,"y":12,"yac":13.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Middlebury","q":"1","sd":14,"pcat":"SCREEN","con":"BUBBLE","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"IBIS CRACK COLD","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":4,"comp":1,"y":6,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"2","sd":14,"pcat":"PAP","con":"LEAK","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"BRANDY COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":1,"down":"2","db":"4-7","opp":"Middlebury","q":"2","sd":14,"pcat":"PAP","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CHAMPAGNE COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":11,"comp":1,"y":32,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Middlebury","q":"2","sd":14,"pcat":"DBP","con":"VERTS","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS HOT","exp":1,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":1,"comp":1,"y":3,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"2","sd":14,"pcat":"EMU","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Middlebury","q":"2","sd":14,"pcat":"SPARROW","con":"SHAKE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SPARROW","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Middlebury","q":"2","sd":14,"pcat":"DBP","con":"VERTS","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"POP VEGAS HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":1,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"2","sd":11,"pcat":"SCREEN","con":"LEAK","mot":"H-FAST","shf":"","ps":1,"pers":"HURR","pname":"BURN COLD","exp":0,"succ":0,"fz":"Open","tgt":"Cato Legaspi"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Middlebury","q":"2","sd":11,"pcat":"QUICK","con":"SNATCH","mot":"H-EXIT","shf":"Y-ACROSS","ps":1,"pers":"HURR","pname":"PHOENIX COLD BOSTON","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":7,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"2","sd":11,"pcat":"TEMPO","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"IBIS HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":3,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"2","db":"1-3","opp":"Middlebury","q":"2","sd":11,"pcat":"EMU","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"EMU HOT","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":2,"comp":1,"y":4,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Middlebury","q":"2","sd":11,"pcat":"SCREEN","con":"SCREEN","mot":"Y-FAST","shf":"","ps":1,"pers":"HURR","pname":"YANKEE HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Cato Legaspi"},{"z":8,"comp":1,"y":18,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"3","db":"12+","opp":"Middlebury","q":"2","sd":14,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"HURR","pname":"VEGAS HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":9,"comp":1,"y":16,"yac":4.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Middlebury","q":"3","sd":14,"pcat":"MVMT","con":"FLOOD","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"HURON HOT","exp":1,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":10,"yac":11.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":14,"pcat":"PAP","con":"DEEP CROSS","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"HENNY HOT","exp":0,"succ":1,"fz":"Open","tgt":"Demetrius Smith"},{"z":7,"comp":1,"y":14,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"12+","opp":"Middlebury","q":"3","sd":14,"pcat":"DBP","con":"VERTS","mot":"A-BACK","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":1,"y":26,"yac":18.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":14,"pcat":"PITA","con":"SHAKE","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SHAKE IBIS CRACK HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":6,"comp":1,"y":6,"yac":5.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":14,"pcat":"SCREEN","con":"TUNNEL","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CROW HOT","exp":0,"succ":1,"fz":"Compete","tgt":"Connor Bunnak"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Middlebury","q":"3","sd":17,"pcat":"QUICK","con":"SPACING","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SHADE COLD ORLEANS","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Middlebury","q":"3","sd":17,"pcat":"DBP","con":"VERTS","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS COLD","exp":0,"succ":0,"fz":"Open","tgt":"Yash Gupta"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":17,"pcat":"PWR","con":"RB","mot":"Y-ACROSS","shf":"","ps":1,"pers":"HURR","pname":"","exp":0,"succ":0,"fz":"Open","tgt":"Connor Bunnak"},{"z":9,"comp":1,"y":20,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Middlebury","q":"3","sd":17,"pcat":"DBP","con":"POST WHEEL","mot":"H-HOP","shf":"","ps":1,"pers":"HURR","pname":"ATHENS HOT","exp":1,"succ":1,"fz":"Open","tgt":"Connor Bunnak"},{"z":1,"comp":1,"y":1,"yac":4.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":17,"pcat":"SCREEN","con":"TUNNEL","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"CROW COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Connor Bunnak"},{"z":4,"comp":1,"y":12,"yac":7.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Middlebury","q":"3","sd":17,"pcat":"TZ","con":"STICK","mot":"A-BACK","shf":"","ps":1,"pers":"LGHT","pname":"MAGIC COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"3","sd":17,"pcat":"PITA","con":"SHAKE","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"SHAKE OWL HOT","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Connor Bunnak"},{"z":1,"comp":1,"y":3,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"1","db":"4-7","opp":"Middlebury","q":"3","sd":17,"pcat":"SEAHAWKS","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL COLD MAGIC","exp":0,"succ":1,"fz":"Compete","tgt":"Christian Moore"},{"z":6,"comp":1,"y":8,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Middlebury","q":"4","sd":17,"pcat":"QUICK","con":"SMASH","mot":"Z-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SABRES COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Matt Diaz"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Middlebury","q":"4","sd":17,"pcat":"PAP","con":"SAIL","mot":"H-OVER","shf":"","ps":1,"pers":"LGHT","pname":"SCOTCH HOT","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Middlebury","q":"4","sd":17,"pcat":"PAP","con":"CURL FLAT","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"CORONA H-LEAD","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":6,"comp":1,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Middlebury","q":"4","sd":17,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SUNS HOT OAKLAND","exp":0,"succ":0,"fz":"Attack","tgt":"Zach Curtin"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Middlebury","q":"4","sd":10,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"STEPH COLD SPURS","exp":0,"succ":0,"fz":"Open","tgt":""},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"4","db":"4-7","opp":"Middlebury","q":"4","sd":10,"pcat":"QUICK","con":"SNATCH","mot":"A-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SANTA FE DELAY HOT SPURS","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":1,"comp":1,"y":13,"yac":17.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"1","sd":0,"pcat":"SCREEN","con":"BUBBLE","mot":"X-HUB","shf":"","ps":1,"pers":"LGHT","pname":"IBIS BOSS COLD","exp":0,"succ":1,"fz":"Coming Out","tgt":"Carter Jung"},{"z":4,"comp":1,"y":5,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Bowdoin","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"Z-FAST","shf":"","ps":1,"pers":"LGHT","pname":"HAWKS COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Bowdoin","q":"1","sd":0,"pcat":"MVMT","con":"FLOOD","mot":"Y-IN","shf":"","ps":1,"pers":"LGHT","pname":"HURON COLD","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Bowdoin","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"STEPH COLD DURANT","exp":0,"succ":0,"fz":"Open","tgt":"Zach Curtin"},{"z":6,"comp":1,"y":15,"yac":13.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"1","sd":0,"pcat":"PAP","con":"FLOOD","mot":"H-OVER","shf":"","ps":1,"pers":"LGHT","pname":"CHAMPAGNE COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":3,"comp":1,"y":0,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"1","sd":0,"pcat":"TEMPO","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":4,"comp":1,"y":6,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"1","sd":0,"pcat":"QUICK","con":"SNATCH","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"PHOENIX DELAY HOT SPURS","exp":0,"succ":1,"fz":"Backed Up","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Bowdoin","q":"1","sd":0,"pcat":"QUICK","con":"SNATCH","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SANTA FE DELAY HOT SPURS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Christian Moore"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"2","sd":0,"pcat":"QUICK","con":"STICK","mot":"A-BACK","shf":"","ps":1,"pers":"LGHT","pname":"SPURS COLD MAGIC","exp":0,"succ":0,"fz":"Backed Up","tgt":"Sam Gerber"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":1,"down":"3","db":"8-11","opp":"Bowdoin","q":"2","sd":0,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"VEGAS","exp":0,"succ":0,"fz":"Backed Up","tgt":"Christian Moore"},{"z":12,"comp":1,"y":34,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Bowdoin","q":"2","sd":-7,"pcat":"DBP","con":"DIVIDE","mot":"H-MID","shf":"","ps":1,"pers":"LGHT","pname":"BREWERS HOT CHARLOTTE","exp":1,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":1,"y":28,"yac":21.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Bowdoin","q":"2","sd":0,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"MELO HOT MAGIC","exp":1,"succ":1,"fz":"Coming Out","tgt":"Christian Moore"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"2","sd":0,"pcat":"PAP","con":"SAIL","mot":"H-OVER","shf":"","ps":1,"pers":"LGHT","pname":"SCOTCH HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":2,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Bowdoin","q":"2","sd":0,"pcat":"SCREEN","con":"SCREEN","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"YANKEE COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Sam Gerber"},{"z":8,"comp":1,"y":28,"yac":18.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"2","sd":0,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CAESARS HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":8,"comp":1,"y":16,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"2","db":"12+","opp":"Bowdoin","q":"2","sd":0,"pcat":"QUICK","con":"RUB","mot":"A-BACK","shf":"","ps":1,"pers":"LGHT","pname":"LOBOS HOT FRY","exp":1,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"2","sd":3,"pcat":"QUICK","con":"SPACING","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"FRISCO HOT ORLEANS","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":1,"y":7,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"1-3","opp":"Bowdoin","q":"2","sd":3,"pcat":"QUICK","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"LOBOS HOT SPURS","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":1,"y":23,"yac":10.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bowdoin","q":"3","sd":3,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CAESARS COLD","exp":1,"succ":1,"fz":"Attack","tgt":"Sam Gerber"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"3","sd":3,"pcat":"RZ","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"FLAG BULLS HOT","exp":0,"succ":0,"fz":"Compete","tgt":"Christian Moore"},{"z":4,"comp":1,"y":2,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Bowdoin","q":"3","sd":3,"pcat":"DBP","con":"MESH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MEMPHIS COLD","exp":0,"succ":0,"fz":"Compete","tgt":"Keith Delaney"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Bowdoin","q":"3","sd":6,"pcat":"RZ","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BRON HOT FRISCO","exp":0,"succ":0,"fz":"Compete","tgt":"Christian Moore"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"12+","opp":"Bowdoin","q":"3","sd":6,"pcat":"CTR","con":"RB TOSS","mot":"A-HUB","shf":"","ps":1,"pers":"LGHT","pname":"","exp":0,"succ":0,"fz":"Open","tgt":"Zach Curtin"},{"z":8,"comp":1,"y":16,"yac":6.0,"td":0,"i":0,"blitz":1,"down":"3","db":"12+","opp":"Bowdoin","q":"3","sd":6,"pcat":"DBP","con":"VERTS","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"CAESARS COLD","exp":1,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":11,"comp":1,"y":30,"yac":6.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"3","sd":6,"pcat":"PITA","con":"SHAKE","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SHAKE IBIS CRACK HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":4,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Bowdoin","q":"3","sd":6,"pcat":"MVMT","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SHARKS","exp":0,"succ":1,"fz":"Compete","tgt":"Matt Diaz"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Bowdoin","q":"3","sd":6,"pcat":"RZ","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BRON HOT SPURS","exp":0,"succ":0,"fz":"Goal Line","tgt":"Carter Jung"},{"z":1,"comp":1,"y":1,"yac":5.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Bowdoin","q":"3","sd":6,"pcat":"SCREEN","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"ROBIN COLD","exp":0,"succ":0,"fz":"Coming Out","tgt":"Demetrius Smith"},{"z":11,"comp":1,"y":62,"yac":30.0,"td":1,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"4","sd":13,"pcat":"PAP","con":"POST WHEEL","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"WHISKEY HOT","exp":1,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":6,"comp":1,"y":9,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Bowdoin","q":"4","sd":20,"pcat":"PAP","con":"FLOOD","mot":"H-OVER","shf":"","ps":1,"pers":"LGHT","pname":"CHAMPAGNE COLD","exp":0,"succ":1,"fz":"Open","tgt":"Connor Bunnak"},{"z":8,"comp":1,"y":15,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Bowdoin","q":"4","sd":20,"pcat":"DBP","con":"DIVIDE","mot":"H-MID","shf":"","ps":1,"pers":"LGHT","pname":"BREWERS COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":5,"comp":1,"y":35,"yac":30.0,"td":1,"i":0,"blitz":1,"down":"4","db":"1-3","opp":"Bowdoin","q":"4","sd":20,"pcat":"QUICK","con":"RUB","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"BUCKS HOT SPURS","exp":1,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"1","sd":0,"pcat":"SCREEN","con":"SCREEN","mot":"A-FAST","shf":"","ps":1,"pers":"LGHT","pname":"MERLIN HOT","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":0,"down":"3","db":"8-11","opp":"Colby","q":"1","sd":0,"pcat":"DBP","con":"MESH","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"MEXICO COLD","exp":0,"succ":0,"fz":"Open","tgt":"Sam Gerber"},{"z":3,"comp":1,"y":9,"yac":11.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"1","sd":7,"pcat":"PAP","con":"DEEP CROSS","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"Y HENNY HOT","exp":0,"succ":1,"fz":"Open","tgt":"Zach Curtin"},{"z":2,"comp":1,"y":10,"yac":15.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"1","sd":7,"pcat":"SWEEP","con":"WR","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SAILOR COLD","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":7,"yac":12.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"1","sd":7,"pcat":"SCREEN","con":"BUBBLE","mot":"","shf":"X-ACROSS","ps":1,"pers":"LGHT","pname":"ROBIN HOT","exp":0,"succ":1,"fz":"Open","tgt":"Zach Curtin"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"12+","opp":"Colby","q":"1","sd":7,"pcat":"SCREEN","con":"BUBBLE","mot":"X-HUB","shf":"","ps":1,"pers":"LGHT","pname":"IBIS BOSS HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":1,"comp":1,"y":2,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Colby","q":"1","sd":7,"pcat":"PAP","con":"POST WHEEL","mot":"X-FAST EGG WHITE","shf":"","ps":1,"pers":"LGHT","pname":"WHISKEY COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Demetrius Smith"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"12+","opp":"Colby","q":"1","sd":7,"pcat":"DBP","con":"SMASH","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"SABRES HOT SEATTLE","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"4","db":"12+","opp":"Colby","q":"1","sd":7,"pcat":"DBP","con":"VERTS","mot":"","shf":"STRETCH","ps":1,"pers":"LGHT","pname":"CASINO","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":5,"comp":1,"y":6,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Colby","q":"1","sd":7,"pcat":"QUICK","con":"SPACING","mot":"X-FAST","shf":"SQUEEZE","ps":1,"pers":"LGHT","pname":"SHADE HOT ORLEANS","exp":0,"succ":0,"fz":"Backed Up","tgt":"Keith Delaney"},{"z":1,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Colby","q":"1","sd":7,"pcat":"DBP","con":"FLOOD","mot":"X-ACROSS","shf":"BUNCH","ps":1,"pers":"LGHT","pname":"SUPERIOR HOT Y UNDER","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":9,"comp":1,"y":18,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"1","sd":7,"pcat":"MVMT","con":"FLOOD","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"CHEVY HOT","exp":1,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Colby","q":"1","sd":7,"pcat":"DBP","con":"DIVIDE","mot":"H-RETURN","shf":"WIDE","ps":1,"pers":"LGHT","pname":"BREWERS COLD DURANT","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":3,"comp":1,"y":6,"yac":9.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"SCREEN","con":"SCREEN","mot":"X-FAST","shf":"SQUEEZE","ps":1,"pers":"LGHT","pname":"OWL HOT","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":1,"y":11,"yac":8.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Colby","q":"2","sd":7,"pcat":"QUICK","con":"SLANTS","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"SPURS COLD BUCKS","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":1,"comp":1,"y":7,"yac":9.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Colby","q":"2","sd":7,"pcat":"SCREEN","con":"LEAK","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"Y-BURN COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":4,"comp":1,"y":11,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"PAP","con":"LEAK","mot":"H-ORBIT","shf":"","ps":1,"pers":"LGHT","pname":"BRANDY COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CAESARS COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Matt Diaz"},{"z":1,"comp":1,"y":2,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"SCREEN","con":"RB SCREEN","mot":"X-HUB","shf":"","ps":1,"pers":"LGHT","pname":"RAVEN COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Demetrius Smith"},{"z":4,"comp":1,"y":9,"yac":4.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"QUICK","con":"SPACING","mot":"Z-OVER","shf":"","ps":1,"pers":"LGHT","pname":"SUNS LOCK","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"RZ","con":"SMASH","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"PESO HOT","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":6,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"QUICK","con":"SNATCH","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"PHOENIX DELAY HOT SPURS","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Zach Curtin"},{"z":4,"comp":1,"y":11,"yac":9.0,"td":1,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Colby","q":"2","sd":0,"pcat":"MVMT","con":"RUB","mot":"Z-MID","shf":"","ps":1,"pers":"LGHT","pname":"SILVER COLD SHARKS","exp":0,"succ":1,"fz":"Compete","tgt":"Christian Moore"},{"z":6,"comp":1,"y":8,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"MVMT","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SILVER HOT FLOOD SUPERIOR","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":10,"comp":1,"y":25,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Colby","q":"2","sd":7,"pcat":"PAP","con":"POST WHEEL","mot":"","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"WHISKEY H-LEAD COLD","exp":1,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":1,"y":5,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"2","sd":7,"pcat":"DBP","con":"SMASH","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SABRES COLD SPARTAN","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":0,"yac":6.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Colby","q":"2","sd":7,"pcat":"PAP","con":"SAIL","mot":"X-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SCOTCH LEAD HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Colby","q":"2","sd":7,"pcat":"DBP","con":"DIVIDE","mot":"H-RETURN","shf":"","ps":1,"pers":"LGHT","pname":"BREWERS COLD DURANT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"4","db":"4-7","opp":"Colby","q":"2","sd":7,"pcat":"DBP","con":"DAGGER","mot":"X-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"DENVER COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":3,"comp":1,"y":14,"yac":19.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"3","sd":7,"pcat":"SCREEN","con":"BUBBLE","mot":"H-FLY","shf":"","ps":1,"pers":"LGHT","pname":"ROBIN HOT","exp":0,"succ":1,"fz":"Open","tgt":"Zach Curtin"},{"z":1,"comp":1,"y":5,"yac":10.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"3","sd":7,"pcat":"SCREEN","con":"BUBBLE","mot":"X-HUB","shf":"LT","ps":1,"pers":"LGHT","pname":"IBIS BOSS COLD","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Colby","q":"3","sd":7,"pcat":"QUICK","con":"SLANTS","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"SPURS COLD BUCKS","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":2,"comp":1,"y":2,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Colby","q":"3","sd":7,"pcat":"SWEEP","con":"WR","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SAILOR HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":5,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"3","sd":6,"pcat":"MVMT","con":"SMASH","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SABRES","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Colby","q":"3","sd":6,"pcat":"SCREEN","con":"LEAK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"Y BURN COLD","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Colby","q":"3","sd":6,"pcat":"DBP","con":"SMASH","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SABRES HOT SPARTAN","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":3,"comp":1,"y":8,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"3","sd":6,"pcat":"QUICK","con":"SPACING","mot":"Z-TITE","shf":"","ps":1,"pers":"LGHT","pname":"SUNS HOT ORLEANS","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":4,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":6,"pcat":"MVMT","con":"FLOOD","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"CHEVY COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Zach Curtin"},{"z":4,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Colby","q":"4","sd":6,"pcat":"QUICK","con":"SPACING","mot":"Z-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SUNS LOCK","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":12,"comp":1,"y":26,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":6,"pcat":"PAP","con":"SAIL","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SCOTCH HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":3,"comp":1,"y":7,"yac":10.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":6,"pcat":"DUKE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Compete","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Colby","q":"4","sd":6,"pcat":"RZ","con":"RUB","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"BUCKS COLD","exp":0,"succ":0,"fz":"Compete","tgt":"Christian Moore"},{"z":1,"comp":1,"y":-1,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"SCREEN","con":"SCREEN","mot":"A-FAST","shf":"","ps":1,"pers":"LGHT","pname":"MERLIN COLD","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":9,"comp":1,"y":20,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"MVMT","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SUPERIOR","exp":1,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":3,"comp":1,"y":-9,"yac":-7.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"DUKE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"12+","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"SPACING","mot":"X RETURN","shf":"","ps":1,"pers":"LGHT","pname":"SUNS LOCK","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"SNATCH","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SANTA FE HOT BOSTON","exp":0,"succ":0,"fz":"Attack","tgt":"Sam Gerber"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"STEPH HOT DURANT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"DBP","con":"VERTS","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"CAESERS HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":5,"comp":1,"y":17,"yac":10.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"TZ","con":"1V1","mot":"Y-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"FISH COLD","exp":1,"succ":1,"fz":"Open","tgt":"Sam Gerber"},{"z":1,"comp":1,"y":7,"yac":9.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"SCREEN","con":"TUNNEL","mot":"X-FAST","shf":"LT","ps":1,"pers":"LGHT","pname":"FALCON COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"SPACING","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SAINTS COLD MAGIC","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"SPACING","mot":"H-RETURN","shf":"","ps":1,"pers":"LGHT","pname":"SUNS COLD ORLEANS","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":4,"comp":1,"y":11,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"FLAG BULLS COLD FRY","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":5,"comp":1,"y":3,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"STICK","mot":"A-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"SPURS HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Sam Gerber"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SPURS HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"DBP","con":"POST WHEEL","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"DEW COLD","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Sam Gerber"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BULLS COLD POP MAGIC","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Matt Diaz"},{"z":8,"comp":1,"y":15,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"DBP","con":"DAGGER","mot":"X-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"DENVER COLD","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":5,"comp":1,"y":7,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Colby","q":"4","sd":4,"pcat":"RZ","con":"CHINA","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"POP FLAG BULLS COLD","exp":0,"succ":1,"fz":"Compete","tgt":"Sam Gerber"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"1-3","opp":"Colby","q":"4","sd":4,"pcat":"MVMT","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SILVER HOT SHARKS","exp":0,"succ":0,"fz":"Goal Line","tgt":"Sam Gerber"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Colby","q":"4","sd":4,"pcat":"RZ","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"LOBOS COLD BRON","exp":0,"succ":0,"fz":"Goal Line","tgt":"Sam Gerber"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"4","db":"1-3","opp":"Colby","q":"4","sd":4,"pcat":"MVMT","con":"RUB","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SILVER HOT SANTA FE","exp":0,"succ":0,"fz":"Goal Line","tgt":"Carter Jung"},{"z":1,"comp":1,"y":4,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Wesleyan","q":"1","sd":0,"pcat":"SCREEN","con":"TUNNEL","mot":"A-FAST","shf":"","ps":1,"pers":"LGHT","pname":"FALCON COLD","exp":0,"succ":0,"fz":"Open","tgt":"Demetrius Smith"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"12+","opp":"Wesleyan","q":"1","sd":0,"pcat":"DBP","con":"DAGGER","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"DOVER HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":14,"yac":13.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Wesleyan","q":"2","sd":-7,"pcat":"DBP","con":"MESH","mot":"X-IN","shf":"A-BACK","ps":1,"pers":"RAIN","pname":"MEMPHIS HOT","exp":0,"succ":1,"fz":"Open","tgt":"Cato Legaspi"},{"z":6,"comp":1,"y":50,"yac":46.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":-7,"pcat":"CTR","con":"STICK","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"HAWKS HOT","exp":1,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":1,"comp":1,"y":4,"yac":7.0,"td":0,"i":0,"blitz":0,"down":"1","db":"4-7","opp":"Wesleyan","q":"2","sd":-7,"pcat":"SY","con":"LEAK","mot":"X-FAST","shf":"","ps":1,"pers":"CYC","pname":"H-LEAK COLD","exp":0,"succ":1,"fz":"Compete","tgt":"Cato Legaspi"},{"z":8,"comp":1,"y":21,"yac":5.0,"td":1,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":0,"pcat":"PAP","con":"1V1","mot":"H-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"FRY LOCK","exp":1,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":7,"pcat":"MVMT","con":"1V1","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CHICAGO HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Demetrius Smith"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Wesleyan","q":"2","sd":7,"pcat":"DBP","con":"VERTS","mot":"A-EXIT","shf":"","ps":1,"pers":"RAIN","pname":"VEGAS HOT Z-DIG","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"SCREEN","con":"TUNNEL","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"EAGLE HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":7,"comp":1,"y":10,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"DBP","con":"CURL FLAT","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"BAMA COLD","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":9,"comp":1,"y":12,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"PAP","con":"POST WHEEL","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"CIROC HOT","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":4,"comp":1,"y":7,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"PAP","con":"SNATCH","mot":"H-EXIT","shf":"","ps":1,"pers":"LGHT","pname":"PHOENIX COLD","exp":0,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"QUICK","con":"SPACING","mot":"A-FAST","shf":"","ps":1,"pers":"LGHT","pname":"BREES HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":1,"down":"3","db":"8-11","opp":"Wesleyan","q":"2","sd":-3,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CAESERS HOT Y-UNDER","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":1,"comp":1,"y":8,"yac":9.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"3","sd":4,"pcat":"TZ","con":"BUBBLE","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"IBIS COLD","exp":0,"succ":1,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":2,"comp":1,"y":-3,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"2","db":"1-3","opp":"Wesleyan","q":"3","sd":4,"pcat":"SWEEP","con":"WR","mot":"X-FLASH","shf":"","ps":1,"pers":"LGHT","pname":"SAILOR HOT ZEBRA","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Wesleyan","q":"3","sd":4,"pcat":"QUICK","con":"SPACING","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SUNS HOT SPURS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Christian Moore"},{"z":4,"comp":1,"y":14,"yac":13.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"3","sd":4,"pcat":"QUICK","con":"STICK","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SUNS COLD HAWKS","exp":0,"succ":1,"fz":"Coming Out","tgt":"Matt Diaz"},{"z":3,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"3","sd":4,"pcat":"SCREEN","con":"LEAK","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"H-BURN HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":0,"down":"2","db":"8-11","opp":"Wesleyan","q":"3","sd":4,"pcat":"QUICK","con":"SPACING","mot":"","shf":"STRETCH","ps":1,"pers":"LGHT","pname":"SAINTS HOT HAWKS","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":3,"comp":1,"y":0,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"3","sd":-3,"pcat":"TZ","con":"LEAK","mot":"Y-RETURN","shf":"","ps":1,"pers":"RAIN","pname":"H-BLAZE HOT","exp":0,"succ":0,"fz":"Open","tgt":"Yash Gupta"},{"z":5,"comp":1,"y":8,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Wesleyan","q":"3","sd":-3,"pcat":"DBP","con":"CURL FLAT","mot":"Z-SHORT","shf":"","ps":1,"pers":"LGHT","pname":"BAMA COLD","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Wesleyan","q":"3","sd":-3,"pcat":"QUICK","con":"SPACING","mot":"H-FAST","shf":"","ps":1,"pers":"RAIN","pname":"SUNS HOT SPURS","exp":0,"succ":0,"fz":"Open","tgt":"Yash Gupta"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":0,"down":"2","db":"12+","opp":"Wesleyan","q":"3","sd":-10,"pcat":"PITA","con":"SHAKE","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SHAKE IBIS COLD","exp":0,"succ":0,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":9,"comp":1,"y":15,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Wesleyan","q":"3","sd":-10,"pcat":"DBP","con":"SAIL","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"REDHAWKS HOT","exp":0,"succ":1,"fz":"Coming Out","tgt":"Yash Gupta"},{"z":4,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Wesleyan","q":"3","sd":-10,"pcat":"QUICK","con":"STICK","mot":"Z-HOP","shf":"","ps":1,"pers":"RAIN","pname":"SUNS HOT GUMBO","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Wesleyan","q":"3","sd":-10,"pcat":"QUICK","con":"DIVIDE","mot":"X-FAST","shf":"A-RIGHT","ps":1,"pers":"LGHT","pname":"BULLS HOT MAGIC","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"3","sd":-10,"pcat":"PAP","con":"DRIVE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"CLEVELAND HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Wesleyan","q":"3","sd":-10,"pcat":"PAP","con":"VERTS","mot":"H-FAST","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"BELLAGIO HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Demetrius Smith"},{"z":4,"comp":1,"y":3,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"TZ","con":"STICK","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"HAWKS LOCK","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"PAP","con":"DEEP CROSS","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"HENNY H-LEAD COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":5,"comp":1,"y":3,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"MESH","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"MIAMI COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Wesleyan","q":"4","sd":-10,"pcat":"QUICK","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"RAIN","pname":"MELO HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"4","db":"4-7","opp":"Wesleyan","q":"4","sd":-10,"pcat":"PITA","con":"FIGHT SONG","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"FIGHT SONG","exp":0,"succ":0,"fz":"Attack","tgt":"Matt Diaz"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"VEGAS COLD","exp":0,"succ":0,"fz":"Coming Out","tgt":"Yash Gupta"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"CURL FLAT","mot":"Z-SHORT","shf":"","ps":1,"pers":"RAIN","pname":"BAMA HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":5,"comp":1,"y":12,"yac":6.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"MESH","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"MEMPHIS COLD","exp":0,"succ":1,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"SPURS COLD MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Connor Bunnak"},{"z":5,"comp":1,"y":19,"yac":11.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Wesleyan","q":"4","sd":-10,"pcat":"QUICK","con":"SNATCH","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"SANTA FE COLD KANSAS","exp":1,"succ":1,"fz":"Open","tgt":"Keith Delaney"},{"z":9,"comp":1,"y":13,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"VEGAS","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"SAIL","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"SCOTCH COLD X-UNDER","exp":0,"succ":0,"fz":"Attack","tgt":"Cato Legaspi"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"DAGGER","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"DOVER HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"4","db":"8-11","opp":"Wesleyan","q":"4","sd":-10,"pcat":"DBP","con":"BUNCH","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"CUBE COLD CINCY","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":3,"comp":1,"y":4,"yac":8.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"SCREEN","con":"TUNNEL","mot":"H-EXIT","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"CROW HOT","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Trinity","q":"1","sd":0,"pcat":"QUICK","con":"SLANTS","mot":"X-ACROSS","shf":"A-LT","ps":1,"pers":"LGHT","pname":"SPURS HOT ORLANDO","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":6,"comp":1,"y":2,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"MVMT","con":"FLOOD","mot":"X FAST","shf":"","ps":1,"pers":"LGHT","pname":"BADGER HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Matt Diaz"},{"z":5,"comp":1,"y":6,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"CTR","con":"STICK","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"HAWKS LOCK","exp":0,"succ":1,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":5,"comp":1,"y":12,"yac":9.0,"td":0,"i":0,"blitz":0,"down":"2","db":"1-3","opp":"Trinity","q":"1","sd":0,"pcat":"TZ","con":"SLANTS","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SUNS COLD","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Trinity","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"H-ACROSS","shf":"","ps":1,"pers":"RAIN","pname":"MAGIC COLD ORLANDO","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":9,"comp":1,"y":12,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Trinity","q":"1","sd":0,"pcat":"DBP","con":"VERTS","mot":"H-FAST","shf":"AX","ps":1,"pers":"LGHT","pname":"VEGAS Y-LEAK","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":1,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"PAP","con":"CURL FLAT","mot":"X-FLASH","shf":"AX","ps":1,"pers":"LGHT","pname":"CORONA LEAD","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":9,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"PITA","con":"SHAKE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SHAKE HAWKS LOCK","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":4,"comp":1,"y":4,"yac":1.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Trinity","q":"1","sd":0,"pcat":"QUICK","con":"RUB","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"HARDEN Z-DELAY COLD ORLANDO","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"4","db":"4-7","opp":"Trinity","q":"1","sd":0,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BREWERS HOT BUCKS","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"12+","opp":"Trinity","q":"2","sd":0,"pcat":"DBP","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SUPERIOR HOT","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Trinity","q":"2","sd":-7,"pcat":"TZ","con":"STICK","mot":"Y-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"MAGIC HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":6,"comp":1,"y":7,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Trinity","q":"2","sd":-7,"pcat":"TZ","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"IBIS HOT","exp":0,"succ":1,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":17,"yac":15.0,"td":0,"i":0,"blitz":0,"down":"3","db":"1-3","opp":"Trinity","q":"2","sd":-7,"pcat":"DBP","con":"MESH","mot":"A-RIGHT","shf":"","ps":1,"pers":"LGHT","pname":"MEMPHIS HOT","exp":1,"succ":1,"fz":"Coming Out","tgt":"Matt Diaz"},{"z":3,"comp":1,"y":-3,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"4-7","opp":"Trinity","q":"2","sd":-7,"pcat":"SCREEN","con":"TUNNEL","mot":"H-FAST","shf":"A-LT","ps":1,"pers":"LGHT","pname":"EAGLE HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Trinity","q":"2","sd":-7,"pcat":"DBP","con":"FLOOD","mot":"H-FAST","shf":"A-RT","ps":1,"pers":"LGHT","pname":"ONTARIO HOT SPURS","exp":0,"succ":0,"fz":"Open","tgt":"Matt Diaz"},{"z":6,"comp":1,"y":5,"yac":3.0,"td":0,"i":0,"blitz":1,"down":"2","db":"12+","opp":"Trinity","q":"2","sd":-7,"pcat":"QUICK","con":"DIVIDE","mot":"Y-FAST","shf":"A-LT","ps":1,"pers":"LGHT","pname":"BULLS COLD SUNS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Matt Diaz"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Trinity","q":"2","sd":-7,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"VEGAS COLD X-UNDER","exp":0,"succ":0,"fz":"Coming Out","tgt":"Keith Delaney"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Trinity","q":"3","sd":-7,"pcat":"CTR","con":"STICK","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"MAGIC HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Trinity","q":"3","sd":-7,"pcat":"QUICK","con":"SPACING","mot":"A-FAST","shf":"","ps":1,"pers":"LGHT","pname":"PELICANS HOT FRY","exp":0,"succ":0,"fz":"Open","tgt":"Christian Moore"},{"z":1,"comp":1,"y":5,"yac":11.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Trinity","q":"3","sd":-7,"pcat":"SCREEN","con":"SCREEN","mot":"X-FLASH","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"Y-RAVEN COLD","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":10,"comp":1,"y":45,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Trinity","q":"3","sd":0,"pcat":"PAP","con":"DRIVE","mot":"Y-FAST","shf":"","ps":1,"pers":"LGHT","pname":"LONDON DELAY COLD","exp":1,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":1,"blitz":1,"down":"2","db":"12+","opp":"Trinity","q":"4","sd":0,"pcat":"PAP","con":"LEAK","mot":"Z-FAST","shf":"","ps":1,"pers":"LGHT","pname":"BRANDY DELAY COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":4,"comp":1,"y":6,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Trinity","q":"4","sd":-7,"pcat":"MVMT","con":"FLOOD","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"ERIE","exp":0,"succ":1,"fz":"Coming Out","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Trinity","q":"4","sd":-7,"pcat":"MVMT","con":"FLOOD","mot":"H-FAST","shf":"","ps":1,"pers":"LGHT","pname":"HURON HOT","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Trinity","q":"4","sd":-7,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"MELO HOT BUCKS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":1,"comp":1,"y":9,"yac":12.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Trinity","q":"4","sd":-7,"pcat":"SCREEN","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"ROBIN COLD","exp":0,"succ":1,"fz":"Backed Up","tgt":"Cato Legaspi"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"12+","opp":"Trinity","q":"4","sd":-7,"pcat":"MVMT","con":"SHAKE","mot":"Y-IN","shf":"","ps":1,"pers":"LGHT","pname":"SHAKE PATRON HOT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"12+","opp":"Trinity","q":"4","sd":-7,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BREWERS HOT ORLANDO","exp":0,"succ":0,"fz":"Coming Out","tgt":"Matt Diaz"},{"z":10,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"4","db":"12+","opp":"Trinity","q":"4","sd":-7,"pcat":"DBP","con":"VERTS","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"VEGAS","exp":0,"succ":0,"fz":"Coming Out","tgt":"Carter Jung"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"3","db":"1-3","opp":"Williams","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"STEPH COLD HEAT","exp":0,"succ":0,"fz":"Open","tgt":"Keith Delaney"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"12+","opp":"Williams","q":"1","sd":0,"pcat":"PWR","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"HAWKS LOCK","exp":0,"succ":0,"fz":"Backed Up","tgt":"Christian Moore"},{"z":9,"comp":1,"y":31,"yac":7.0,"td":0,"i":0,"blitz":1,"down":"3","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"QUICK","con":"DIVIDE","mot":"X-ACROSS","shf":"A-LT","ps":1,"pers":"LGHT","pname":"BREWERS HOT ORLANDO","exp":1,"succ":1,"fz":"Coming Out","tgt":"Carter Jung"},{"z":4,"comp":1,"y":8,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"EMU","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":11,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"PAP","con":"POST WHEEL","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"Y-WHISKEY HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":1,"y":8,"yac":4.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"DBP","con":"VERTS","mot":"X-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"VEGAS X-OPTION","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":1,"y":5,"yac":2.0,"td":0,"i":0,"blitz":1,"down":"4","db":"1-3","opp":"Williams","q":"1","sd":0,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"BULLS COLD CINCY","exp":0,"succ":1,"fz":"Attack","tgt":"Sam Gerber"},{"z":3,"comp":1,"y":4,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Attack","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"SQUEEZE","ps":1,"pers":"LGHT","pname":"MELO COLD HARDEN","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":11,"comp":1,"y":20,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"4","db":"8-11","opp":"Williams","q":"1","sd":0,"pcat":"DBP","con":"VERTS","mot":"","shf":"A-RT","ps":1,"pers":"LGHT","pname":"CAESERS HOT Y-UNDER","exp":1,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":3,"comp":1,"y":2,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"2","sd":0,"pcat":"SCREEN","con":"TUNNEL","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"FALCON HOT","exp":0,"succ":0,"fz":"Compete","tgt":"Carter Jung"},{"z":8,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Williams","q":"2","sd":0,"pcat":"QUICK","con":"STICK","mot":"","shf":"A-RT","ps":1,"pers":"LGHT","pname":"FISH HOT MELO","exp":0,"succ":0,"fz":"Compete","tgt":"Christian Moore"},{"z":5,"comp":1,"y":3,"yac":2.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"2","sd":3,"pcat":"DBP","con":"DRIVE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SALEM COLD","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":3,"comp":1,"y":1,"yac":6.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Williams","q":"2","sd":6,"pcat":"SCREEN","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"IBIS BOSS HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"2","sd":6,"pcat":"DBP","con":"DAGGER","mot":"","shf":"","ps":0,"pers":"RAIN","pname":"DALLAS COLD CINCY","exp":0,"succ":0,"fz":"Attack","tgt":"Keith Delaney"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"3","sd":-1,"pcat":"PWR","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"HAWKS LOCK","exp":0,"succ":0,"fz":"Open","tgt":"Carter Jung"},{"z":6,"comp":1,"y":11,"yac":8.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Williams","q":"3","sd":-1,"pcat":"QUICK","con":"SPACING","mot":"X-FAST","shf":"","ps":1,"pers":"LGHT","pname":"SUNS HOT ORLEANS","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":3,"comp":1,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Williams","q":"3","sd":-1,"pcat":"EMU","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":1,"comp":1,"y":15,"yac":16.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"3","sd":-1,"pcat":"TZ","con":"BUBBLE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"IBIS COLD","exp":0,"succ":1,"fz":"Attack","tgt":"Keith Delaney"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Williams","q":"3","sd":-1,"pcat":"PITA","con":"SHAKE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"SHAKE IBIS HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Christian Moore"},{"z":6,"comp":1,"y":6,"yac":1.0,"td":0,"i":0,"blitz":1,"down":"3","db":"4-7","opp":"Williams","q":"3","sd":-1,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OAKLAND HOT BOSTON","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Christian Moore"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"4-7","opp":"Williams","q":"3","sd":-1,"pcat":"PITA","con":"LEAK","mot":"","shf":"","ps":0,"pers":"THDR","pname":"WASHINGTON","exp":0,"succ":0,"fz":"Compete","tgt":"Tom Nash"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Williams","q":"3","sd":-1,"pcat":"CTR","con":"SLANTS","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"SPURS COLD","exp":0,"succ":0,"fz":"Compete","tgt":"Christian Moore"},{"z":7,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"4-7","opp":"Williams","q":"3","sd":-1,"pcat":"DBP","con":"MESH","mot":"H-EXIT","shf":"AX","ps":1,"pers":"RAIN","pname":"MEMPHIS HOT","exp":0,"succ":0,"fz":"Compete","tgt":"Sam Gerber"},{"z":4,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"1","db":"8-11","opp":"Williams","q":"3","sd":-2,"pcat":"MVMT","con":"FLOOD","mot":"Y-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"ERIE","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"2","db":"4-7","opp":"Williams","q":"3","sd":-2,"pcat":"TZ","con":"STICK","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"HAWKS LOCK","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":5,"comp":1,"y":10,"yac":5.0,"td":0,"i":0,"blitz":1,"down":"2","db":"4-7","opp":"Williams","q":"4","sd":-2,"pcat":"QUICK","con":"SPACING","mot":"A-ACROSS","shf":"","ps":1,"pers":"AIR","pname":"TEXAS HOT PELICANS","exp":0,"succ":1,"fz":"Open","tgt":"Connor Bunnak"},{"z":6,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"PAP","con":"SAIL","mot":"H-ACROSS","shf":"","ps":1,"pers":"LGHT","pname":"SCOTCH HOT","exp":0,"succ":0,"fz":"Attack","tgt":"Cato Legaspi"},{"z":4,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"DBP","con":"CURL FLAT","mot":"X-ACROSS","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"BAMA COLD","exp":0,"succ":0,"fz":"Attack","tgt":"Carter Jung"},{"z":4,"comp":1,"y":6,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"PWR","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"HAWKS LOCK","exp":0,"succ":1,"fz":"Open","tgt":"Christian Moore"},{"z":6,"comp":1,"y":14,"yac":10.0,"td":0,"i":0,"blitz":0,"down":"2","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"QUICK","con":"DIVIDE","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"BULLS HOT CINCY","exp":0,"succ":1,"fz":"Open","tgt":"Carter Jung"},{"z":4,"comp":1,"y":6,"yac":3.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"TULANE","con":"SCREEN","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"OWL HOT MAGIC","exp":0,"succ":1,"fz":"Attack","tgt":"Christian Moore"},{"z":6,"comp":1,"y":16,"yac":15.0,"td":0,"i":0,"blitz":0,"down":"3","db":"1-3","opp":"Williams","q":"4","sd":-2,"pcat":"SCREEN","con":"LEAK","mot":"H-FLY","shf":"","ps":1,"pers":"LGHT","pname":"RAY Y-BURN HOT","exp":1,"succ":1,"fz":"Attack","tgt":"Matt Diaz"},{"z":6,"comp":1,"y":5,"yac":4.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"QUICK","con":"SNATCH","mot":"","shf":"AX","ps":1,"pers":"LGHT","pname":"SPURS COLD SANTA FE","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Demetrius Smith"},{"z":6,"comp":1,"y":4,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"1-3","opp":"Williams","q":"4","sd":-2,"pcat":"QUICK","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"MAGIC HOT SPURS","exp":0,"succ":1,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":12,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"1","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"QUICK","con":"STICK","mot":"","shf":"ANT","ps":1,"pers":"LGHT","pname":"HARDEN COLD HEAT","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Carter Jung"},{"z":5,"comp":0,"y":0,"yac":0.0,"td":0,"i":0,"blitz":1,"down":"2","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"TZ","con":"1V1","mot":"","shf":"Y-ACROSS","ps":1,"pers":"LGHT","pname":"FISH COLD","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Keith Delaney"},{"z":6,"comp":1,"y":5,"yac":0.0,"td":0,"i":0,"blitz":0,"down":"3","db":"8-11","opp":"Williams","q":"4","sd":-2,"pcat":"TZ","con":"STICK","mot":"","shf":"","ps":0,"pers":"LGHT","pname":"HAWKS LOCK","exp":0,"succ":0,"fz":"High Red Zone","tgt":"Carter Jung"}];
+const FILT = {"fz":["Backed Up","Coming Out","Compete","High Red Zone","Goal Line","Open","Attack"],"tgt":["Carter Jung","Christian Moore","Keith Delaney","Sam Gerber","Matt Diaz","Demetrius Smith","Cato Legaspi","Yash Gupta","Connor Bunnak","Zach Curtin","Mike Dunmore","Alec Treadway","Tom Nash"],"down":["1","2","3","4"],"db":["1-3","4-7","8-11","12+"],"opp":["Bates","Hamilton","Tufts","Middlebury","Bowdoin","Colby","Wesleyan","Trinity","Williams"],"q":["1","2","3","4","OT"],"pcat":["QUICK","DBP","PAP","SCREEN","MVMT","TZ","CTR","RZ","PITA","TULANE","EMU","SWEEP","PWR","SEAHAWKS","DUKE","SY","TEMPO","TITANS","SPARROW"],"con":["STICK","VERTS","SCREEN","FLOOD","SPACING","BUBBLE","DIVIDE","SMASH","LEAK","MESH","TUNNEL","SNATCH","RUB","1V1","SHAKE","CURL FLAT","POST WHEEL","DEEP CROSS","SAIL","DRIVE","DAGGER","BUNCH","SLANTS","WR","PITA","RB","RB TOSS","RB SCREEN","CHINA","FIGHT SONG"],"mot":["X-ACROSS","H-FAST","X-FAST","Y-FAST","A-EXIT","H-EXIT","H-ACROSS","Z-SHORT","H-FLASH","A-HUB","X-HUB","X-FLASH","H-FLY","X-SHORT","A-FAST","H-RETURN","Z-FAST","A-BACK","Y-ACROSS","H-OVER","Z-TITE","Z-MID","Y-IN","H-MID","X-RETURN","X-TITE","H-OUT","Y-FIZZY","WR","A-BURST","Y-TITE","Z TITE","H-FIZZY","H-HUB","A-HOP","H-HOP","A-FLASH","X-FAST EGG WHITE","H-ORBIT","Z-OVER","Z-ACROSS","X RETURN","X-IN","Y-RETURN","Z-HOP","X FAST","A-RIGHT","A-ACROSS"],"shf":["AX","Y-ACROSS","A-LT","SQUEEZE","A-RT","STRETCH","LT","H-OUT","X-ACROSS","BUNCH","WIDE","A-BACK","A-RIGHT","ANT"],"pers":["LGHT","RAIN","HURR","CYC","THDR","AIR"]};
+const HEADSHOT = "data:image/jpeg;base64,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";
+const RL=[['Deep','20+ yds'],['Interm','10-20 yds'],['Short','0-10 yds'],['Behind','LOS']];
+const SMALL=4;
+ 
+// active filter sets (multi-select). Each is a Set of selected values. Empty = no filter on that dim.
+const sel = {fz:new Set(),tgt:new Set(),down:new Set(),db:new Set(),blitz:new Set(),
+             opp:new Set(),q:new Set(),pers:new Set(),pcat:new Set(),con:new Set(),
+             mot:new Set(),shf:new Set(),ps:new Set()};
+let scoreLo=-99, scoreHi=99;
+let searchTxt='';
+let cm='comp';
+let zoneSel=null;
+ 
+// ---------- continuous color gradient ----------
+// anchors per metric: [redMax, orangeMid, yellowMid, greenStart, greenMax]
+// value <= redMax -> deep red; >= greenMax -> deepest green; smooth between
+const ANCH={
+  comp:[30,40,50,65,100],     // user spec: <40 red, 40-50 orange, 50-65 yellow->green, 65+ green, 100 deepest
+  ypa:[2,4,6,9,14],
+  succ:[25,38,48,58,80],
+  exp:[3,8,13,20,35],
+  yac:[1.5,3,4,7,12]          // user: 7+ green, ~4-7 yellow, <4 red
+};
+// color stops (RGB)
+const RED=[185,28,28], ORANGE=[214,120,30], YELLOW=[202,164,20], GREEN=[22,140,55], DGREEN=[14,110,45];
+function lerp(a,b,t){return a+(b-a)*t;}
+function mix(c1,c2,t){return [Math.round(lerp(c1[0],c2[0],t)),Math.round(lerp(c1[1],c2[1],t)),Math.round(lerp(c1[2],c2[2],t))];}
+function colorFor(v,m){
+  const a=ANCH[m];
+  if(v<=a[0]) return RED;
+  if(v>=a[4]) return DGREEN;
+  // piecewise: a0..a1 red->orange, a1..a2 orange->yellow, a2..a3 yellow->green, a3..a4 green->dgreen
+  if(v<=a[1]) return mix(RED,ORANGE,(v-a[0])/(a[1]-a[0]));
+  if(v<=a[2]) return mix(ORANGE,YELLOW,(v-a[1])/(a[2]-a[1]));
+  if(v<=a[3]) return mix(YELLOW,GREEN,(v-a[2])/(a[3]-a[2]));
+  return mix(GREEN,DGREEN,(v-a[3])/(a[4]-a[3]));
+}
+function rgb(c){return `rgb(${c[0]},${c[1]},${c[2]})`;}
+function darken(c,f){return `rgb(${Math.round(c[0]*f)},${Math.round(c[1]*f)},${Math.round(c[2]*f)})`;}
+ 
+// ---------- filtering ----------
+function passFilter(p){
+  for(const k in sel){
+    if(sel[k].size>0 && !sel[k].has(String(p[k]))) return false;
+  }
+  if(p.sd<scoreLo || p.sd>scoreHi) return false;
+  if(searchTxt && !(p.pname||'').toLowerCase().includes(searchTxt)) return false;
+  return true;
+}
+function filtered(){return PLAYS.filter(passFilter);}
+ 
+// ---------- aggregation ----------
+const ZROW={1:3,2:3,3:3,4:2,5:2,6:2,7:1,8:1,9:1,10:0,11:0,12:0};
+const ZCOL={1:0,2:1,3:2,4:0,5:1,6:2,7:0,8:1,9:2,10:0,11:1,12:2};
+function agg(pl){
+  const z={};
+  for(let i=1;i<=12;i++)z[i]={id:i,row:ZROW[i],col:ZCOL[i],a:0,c:0,y:0,yac:0,td:0,i:0,exp:0,succ:0};
+  pl.forEach(p=>{const s=z[p.z];s.a++;if(p.comp){s.c++;s.y+=p.y;s.yac+=p.yac;}s.td+=p.td;s.i+=p.i;s.exp+=p.exp;s.succ+=p.succ;});
+  return z;
+}
+function mVal(s,m){
+  if(s.a===0)return null;
+  if(m==='comp')return s.c/s.a*100;
+  if(m==='ypa')return s.y/s.a;
+  if(m==='succ')return s.succ/s.a*100;
+  if(m==='exp')return s.exp/s.a*100;
+  if(m==='yac')return s.c>0? s.yac/s.c : null;  // YAC per completion
+}
+function mLbl(s,m){
+  const v=mVal(s,m); if(v===null)return '-';
+  if(m==='ypa'||m==='yac')return v.toFixed(1);
+  return Math.round(v)+'%';
+}
+ 
+// ---------- render field ----------
+function renderField(){
+  const z=agg(filtered());
+  const grid=Array.from({length:4},()=>Array(3).fill(null));
+  for(let i=1;i<=12;i++)grid[z[i].row][z[i].col]=z[i];
+  const fg=document.getElementById('fg');fg.innerHTML='';
+  grid.forEach((row,ri)=>{
+    const rd=document.createElement('div');rd.className='zr';
+    const lb=document.createElement('div');lb.className='rl';
+    lb.innerHTML=`<span class="rlt">${RL[ri][0]}<br>${RL[ri][1]}</span>`;
+    rd.appendChild(lb);
+    row.forEach(s=>{
+      const c=document.createElement('div');
+      if(!s||s.a===0){c.className='zc empty';
+        c.innerHTML=`<span class="zn">${s?s.id:''}</span><div class="zbig" style="font-size:15px;color:#3d4759">–</div>`;
+        rd.appendChild(c);return;}
+      const v=mVal(s,cm);
+      const col = v===null? [30,36,46] : colorFor(v,cm);
+      c.className='zc'+(zoneSel===s.id?' sel':'');
+      c.style.background=`linear-gradient(160deg,${rgb(col)},${darken(col,0.82)})`;
+      const sm=s.a<SMALL;
+      const badges=[];
+      if(s.td>0)badges.push(`<span class="zbd" style="background:rgba(0,0,0,.32)">${s.td}TD</span>`);
+      if(s.i>0)badges.push(`<span class="zbd" style="background:#7f1d1d">${s.i}INT</span>`);
+      c.innerHTML=`<span class="zn">${s.id}${sm?' ●':''}</span>
+        <div class="zbadge">${badges.join('')}</div>
+        <div class="zbig">${mLbl(s,cm)}</div>
+        <div class="zsub">${(s.y/s.a).toFixed(1)} ypa · ${s.c}/${s.a}</div>`;
+      c.onclick=()=>{zoneSel=zoneSel===s.id?null:s.id;render();};
+      rd.appendChild(c);
+    });
+    fg.appendChild(rd);
+    if(ri===2){
+      const los=document.createElement('div');los.className='losbar';
+      los.innerHTML='<span class="lab">LOS</span><div class="ln"></div>';
+      fg.appendChild(los);
+    }
+  });
+  renderDetail(z);
+}
+ 
+// ---------- card ----------
+function renderCard(){
+  const pl=filtered();
+  const a=pl.length,c=pl.reduce((x,p)=>x+p.comp,0);
+  const y=pl.reduce((x,p)=>x+(p.comp?p.y:0),0);
+  const yac=pl.reduce((x,p)=>x+(p.comp?p.yac:0),0);
+  const td=pl.reduce((x,p)=>x+p.td,0),it=pl.reduce((x,p)=>x+p.i,0);
+  const ex=pl.reduce((x,p)=>x+p.exp,0),su=pl.reduce((x,p)=>x+p.succ,0);
+  const st=[
+    {l:'Comp/Att',v:c+'/'+a,hl:true},
+    {l:'Comp %',v:a?Math.round(c/a*100)+'%':'-'},
+    {l:'Yds/Att',v:a?(y/a).toFixed(1):'-'},
+    {l:'Yds/Comp',v:c?(y/c).toFixed(1):'-'},
+    {l:'YAC/Comp',v:c?(yac/c).toFixed(1):'-'},
+    {l:'TD/INT',v:td+'/'+it},
+    {l:'Explosive',v:a?Math.round(ex/a*100)+'%':'-'},
+    {l:'Success',v:a?Math.round(su/a*100)+'%':'-'},
+  ];
+  document.getElementById('cstats').innerHTML=st.map(s=>`<div class="cst${s.hl?' hl':''}"><div class="cst-l">${s.l}</div><div class="cst-v">${s.v}</div></div>`).join('');
+  document.getElementById('count').innerHTML=`Showing <b>${a}</b> of ${PLAYS.length} pass attempts`;
+  // subtitle: list active filters briefly
+  const parts=[];
+  const names={fz:'',tgt:'',down:'down',db:'to go',blitz:'',opp:'vs',q:'Q',pers:'',pcat:'',con:'',mot:'',shf:'',ps:''};
+  if(sel.opp.size)parts.push('vs '+[...sel.opp].join('/'));
+  if(sel.down.size)parts.push([...sel.down].map(d=>({'1':'1st','2':'2nd','3':'3rd','4':'4th'}[d]||d)).join('/')+' down');
+  if(sel.tgt.size)parts.push('to '+[...sel.tgt].map(t=>t.split(' ')[0]).join('/'));
+  if(sel.con.size)parts.push([...sel.con].join('/'));
+  if(sel.pcat.size)parts.push([...sel.pcat].join('/'));
+  if(sel.blitz.size)parts.push(sel.blitz.has('1')&&!sel.blitz.has('0')?'vs blitz':sel.blitz.has('0')&&!sel.blitz.has('1')?'no blitz':'');
+  if(scoreLo!==-99||scoreHi!==99)parts.push(`score ${scoreLo>=0?'+':''}${scoreLo} to ${scoreHi>=0?'+':''}${scoreHi}`);
+  if(searchTxt)parts.push(`"${searchTxt}"`);
+  const txt=parts.filter(Boolean).join(' · ');
+  document.getElementById('cs').innerHTML='Amherst College · '+(txt||'2025 season — all plays');
+}
+ 
+// ---------- detail ----------
+function renderDetail(z){
+  const d=document.getElementById('det');
+  if(!zoneSel||!z[zoneSel]||z[zoneSel].a===0){d.style.display='none';return;}
+  const s=z[zoneSel];d.style.display='block';
+  const cl=['Left','Middle','Right'][s.col],rr=RL[s.row];
+  const sm=s.a<SMALL?' · <span style="color:#eab308">small sample</span>':'';
+  d.innerHTML=`<div class="det-t">Zone ${s.id} — ${cl} · ${rr[0]} ${rr[1]}${sm}</div>
+    <div class="det-g">
+      ${[{l:'Comp %',v:Math.round(s.c/s.a*100)+'%'},{l:'Yds/att',v:(s.y/s.a).toFixed(1)},
+         {l:'YAC/comp',v:s.c?(s.yac/s.c).toFixed(1):'-'},{l:'Success',v:Math.round(s.succ/s.a*100)+'%'},
+         {l:'Explosive',v:Math.round(s.exp/s.a*100)+'%'},{l:'Yds/comp',v:s.c?(s.y/s.c).toFixed(1):'-'},
+         {l:'TD / INT',v:s.td+' / '+s.i},{l:'Comp/Att',v:s.c+'/'+s.a}]
+        .map(x=>`<div class="dc"><div class="dc-v">${x.v}</div><div class="dc-l">${x.l}</div></div>`).join('')}
+    </div>`;
+}
+ 
+const MN={comp:'Comp % by field zone',ypa:'Yards per attempt by zone',succ:'Success rate by zone',exp:'Explosive play rate by zone',yac:'YAC per completion by zone'};
+const LEG={
+  comp:[['#16a34a','Above target'],['#caa414','Around target'],['#dc2626','Below target']],
+  default:[['#16a34a','Strong'],['#caa414','Average'],['#dc2626','Weak']]
+};
+function renderLegend(){
+  const items=(LEG[cm]||LEG.default).concat([['#2f6fd0','LOS']]);
+  document.getElementById('legend').innerHTML=items.map(([c,l])=>`<div class="lg"><span class="lgsw" style="background:${c}"></span>${l}</div>`).join('');
+}
+ 
+function render(){
+  renderField();renderCard();renderLegend();
+  document.getElementById('bannerT').textContent=MN[cm];
+  document.getElementById('fn').innerHTML='Within a filter = OR · across filters = AND · YAC/Comp = yds after catch per completion · Success = 40/50/100% of yds-to-go by down · Explosive = 15+ yd gain · ● = under '+SMALL+' attempts';
+}
+ 
+// ---------- wire chips ----------
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.onclick=()=>{
+    const f=btn.dataset.f, v=btn.dataset.v;
+    if(sel[f].has(v)){sel[f].delete(v);btn.classList.remove('on');}
+    else{sel[f].add(v);btn.classList.add('on');}
+    zoneSel=null;render();
+  };
+});
+// metric toggles
+document.querySelectorAll('#metricRow .mbtn').forEach(b=>b.onclick=()=>{
+  cm=b.dataset.m;document.querySelectorAll('#metricRow .mbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');render();
+});
+// more panel
+document.getElementById('moreBtn').onclick=()=>{
+  const p=document.getElementById('morePanel');p.classList.toggle('open');
+  const open=p.classList.contains('open');
+  document.getElementById('moreBtn').innerHTML=(open?'– Fewer filters':'+ More filters')+' &nbsp;<span>'+(open?'▴':'▾')+'</span>';
+};
+// search
+const si=document.getElementById('searchInput'), sc=document.getElementById('searchClr');
+si.oninput=()=>{searchTxt=si.value.trim().toLowerCase();sc.classList.toggle('show',si.value.length>0);zoneSel=null;render();};
+sc.onclick=()=>{si.value='';searchTxt='';sc.classList.remove('show');zoneSel=null;render();si.focus();};
+ 
+// ---------- score slider ----------
+const SMIN=-10,SMAX=30,RANGE=SMAX-SMIN;
+const slider=document.getElementById('slider'),sLo=document.getElementById('sLo'),sHi=document.getElementById('sHi'),sFill=document.getElementById('sFill'),sVal=document.getElementById('scoreVal');
+let dispLo=SMIN,dispHi=SMAX;
+function pct(v){return (v-SMIN)/RANGE*100;}
+function paintSlider(){
+  const lo=Math.max(dispLo,SMIN),hi=Math.min(dispHi,SMAX);
+  sLo.style.left=pct(lo)+'%';sHi.style.left=pct(hi)+'%';
+  sFill.style.left=pct(lo)+'%';sFill.style.width=(pct(hi)-pct(lo))+'%';
+  const loTxt=dispLo<=SMIN?'-∞':(dispLo>=0?'+'+dispLo:dispLo);
+  const hiTxt=dispHi>=SMAX?'+∞':(dispHi>=0?'+'+dispHi:dispHi);
+  if(dispLo<=SMIN&&dispHi>=SMAX) sVal.innerHTML='Any score';
+  else sVal.innerHTML=`<span>${loTxt}</span> to <span>${hiTxt}</span>`;
+}
+function applyScore(){
+  scoreLo=dispLo<=SMIN?-99:dispLo;
+  scoreHi=dispHi>=SMAX?99:dispHi;
+  // sync presets active state
+  document.querySelectorAll('#scorePresets .sp').forEach(p=>{
+    p.classList.toggle('on', parseInt(p.dataset.lo)===scoreLo && parseInt(p.dataset.hi)===scoreHi);
+  });
+  zoneSel=null;render();
+}
+function dragHandle(handle,isLo){
+  const move=(clientX)=>{
+    const r=slider.getBoundingClientRect();
+    let t=(clientX-r.left)/r.width;t=Math.max(0,Math.min(1,t));
+    let val=Math.round(SMIN+t*RANGE);
+    if(isLo){dispLo=Math.min(val,dispHi);}else{dispHi=Math.max(val,dispLo);}
+    paintSlider();applyScore();
+  };
+  const onMove=e=>{e.preventDefault();move(e.touches?e.touches[0].clientX:e.clientX);};
+  const onUp=()=>{document.removeEventListener('mousemove',onMove);document.removeEventListener('mouseup',onUp);document.removeEventListener('touchmove',onMove);document.removeEventListener('touchend',onUp);};
+  handle.addEventListener('mousedown',e=>{e.preventDefault();document.addEventListener('mousemove',onMove);document.addEventListener('mouseup',onUp);});
+  handle.addEventListener('touchstart',e=>{e.preventDefault();document.addEventListener('touchmove',onMove,{passive:false});document.addEventListener('touchend',onUp);});
+}
+dragHandle(sLo,true);dragHandle(sHi,false);
+// presets
+document.querySelectorAll('#scorePresets .sp').forEach(p=>{
+  p.onclick=()=>{
+    const lo=parseInt(p.dataset.lo),hi=parseInt(p.dataset.hi);
+    dispLo=lo<=-99?SMIN:Math.max(lo,SMIN);
+    dispHi=hi>=99?SMAX:Math.min(hi,SMAX);
+    paintSlider();applyScore();
+  };
+});
+ 
+// ---------- reset ----------
+document.getElementById('resetBtn').onclick=()=>{
+  for(const k in sel)sel[k].clear();
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  scoreLo=-99;scoreHi=99;dispLo=SMIN;dispHi=SMAX;paintSlider();
+  document.querySelectorAll('#scorePresets .sp').forEach(p=>p.classList.remove('on'));
+  document.querySelector('#scorePresets .sp[data-lo="-99"]').classList.add('on');
+  si.value='';searchTxt='';sc.classList.remove('show');
+  cm='comp';document.querySelectorAll('#metricRow .mbtn').forEach(x=>x.classList.remove('on'));
+  document.querySelector('.mbtn[data-m="comp"]').classList.add('on');
+  zoneSel=null;render();
+};
+ 
+document.getElementById('hs').src=HEADSHOT;
+paintSlider();
+render();
+</script>
+ 
+</div>
+</body>
+</html>
+ 
